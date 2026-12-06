@@ -40,8 +40,10 @@ export function Pitch({
     <div
       className={`relative flex flex-col justify-around overflow-hidden rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 ${small ? "gap-1 px-1 py-2" : "gap-2 px-2 py-3"}`}
     >
-      {/* センターラインとペナルティエリア */}
+      {/* センターライン・センターサークル・ペナルティエリア */}
       <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-white/25" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/40" />
       <div className="pointer-events-none absolute inset-x-1/4 bottom-0 h-[14%] border border-b-0 border-white/25" />
       {pitchRows(formation).map((row, i) => (
         <div key={i} className="relative flex justify-around">
