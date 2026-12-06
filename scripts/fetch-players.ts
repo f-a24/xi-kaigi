@@ -10,8 +10,8 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const CLUBS_FILE = path.join(ROOT, "data/clubs.json");
 const PLAYERS_FILE = path.join(ROOT, "data/players.json");
 const API = "https://en.wikipedia.org/w/api.php";
-// Wikimedia の User-Agent ポリシーに従い、用途がわかる名前を付ける（連絡先は SPEC §9 で検討中）
-const USER_AGENT = "xi-kaigi-data-script/0.1 (personal non-commercial hobby project)";
+// Wikimedia の User-Agent ポリシーに従い、用途がわかる名前と連絡先（リポジトリの URL）を付ける
+const USER_AGENT = "xi-kaigi-data-script/0.1 (https://github.com/f-a24/xi-kaigi; personal non-commercial hobby project)";
 const REQUEST_INTERVAL_MS = 1000;
 /** これより少ない人数しか取れなかったクラブは、解析失敗とみなして更新しない */
 const MIN_SQUAD_SIZE = 15;

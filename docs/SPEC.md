@@ -373,6 +373,6 @@
 - [x] 外部APIで実際に取れる項目の確認（スカッド、国籍、背番号、日本語名）→ 2026-12-04 解消。英語版 Wikipedia から手元で取得し、日本語名は日本語版の記事名を下書きに付ける（§6.3）
 - [x] エンブレム画像・選手データの利用条件の確認 → 2026-12-04 解消。ロゴは TheSportsDB から取得して使う（§6.2）、FPL のデータは使わない
 - [x] `data/clubs.json`・`data/players.json` の形式と、D1 への反映手順の詳細 → 2026-12-06 解消（§6.3）
-- [ ] Wikimedia の API に入れる連絡先（User-Agent）。公開リポジトリの URL など
+- [x] Wikimedia の API に入れる連絡先（User-Agent）→ 2026-12-07 解消。リポジトリの URL（https://github.com/f-a24/xi-kaigi）を入れる
 - [ ] ルームの保持期間（仮：30日）。実装は30日（`src/shared/room.ts` の `ROOM_RETENTION_DAYS` を変えれば変更できる）
 - [ ] ホストが戻ってこない場合の扱い（ホスト権限をほかの参加者に移すか）
