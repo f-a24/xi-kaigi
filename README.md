@@ -36,6 +36,7 @@ npm run dev                # http://localhost:5173
 | `npm run fetch-players` | 英語版 Wikipedia から選手データを取り直す（移籍期間のあと。SPEC §6.3） |
 | `npm run fetch-positions` | 選手記事のプロフィール欄から経験ポジションを取り直す（fetch-players のあとに実行） |
 | `npm run fetch-logos` | クラブロゴを TheSportsDB から取り直す |
+| `npm run make-og-image` | URL のプレビュー画像（`public/og-image.png`）を作り直す |
 | `npm run cf-typegen` | `wrangler.jsonc` を変えたあとに型を作り直す |
 
 ## デプロイ
