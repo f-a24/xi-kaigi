@@ -1,0 +1,42 @@
+{
+  "name": "xi-kaigi",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "npm run build && vite preview",
+    "deploy": "npm run build && wrangler deploy && npm run db:migrate:remote && npm run db:seed:remote",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types src/worker/worker-configuration.d.ts",
+    "fetch-logos": "node scripts/fetch-logos.ts",
+    "fetch-players": "node scripts/fetch-players.ts",
+    "fetch-positions": "node scripts/fetch-positions.ts",
+    "db:migrate:local": "wrangler d1 migrations apply xi-kaigi --local",
+    "db:seed:local": "node scripts/seed-d1.ts --local",
+    "db:migrate:remote": "wrangler d1 migrations apply xi-kaigi --remote",
+    "db:seed:remote": "node scripts/seed-d1.ts --remote"
+  },
+  "dependencies": {
+    "hono": "^4.13.22",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vitest-plugin": "^1.9.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "5.0",
+    "wrangler": "^4.168.0"
+  }
+}

@@ -1,0 +1,19 @@
+# 依存パッケージ
+node_modules/
+
+# ビルド成果物
+dist/
+
+# Wrangler のローカル状態・秘密情報
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+
+# エディタ・OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log

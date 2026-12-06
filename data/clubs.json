@@ -1,0 +1,22 @@
+[
+  { "id": "arsenal", "league": "PL", "name": "Arsenal", "shortName": "Arsenal", "tla": "ARS", "nameJa": "アーセナル", "wikipediaTitle": "Arsenal F.C.", "logo": "/logos/arsenal.png", "color": "#EF0107" },
+  { "id": "aston-villa", "league": "PL", "name": "Aston Villa", "shortName": "Aston Villa", "tla": "AVL", "nameJa": "アストン・ヴィラ", "wikipediaTitle": "Aston Villa F.C.", "logo": "/logos/aston-villa.png", "color": "#670E36" },
+  { "id": "bournemouth", "league": "PL", "name": "AFC Bournemouth", "shortName": "Bournemouth", "tla": "BOU", "nameJa": "AFCボーンマス", "wikipediaTitle": "AFC Bournemouth", "logo": "/logos/bournemouth.png", "color": "#DA291C" },
+  { "id": "brentford", "league": "PL", "name": "Brentford", "shortName": "Brentford", "tla": "BRE", "nameJa": "ブレントフォード", "wikipediaTitle": "Brentford F.C.", "logo": "/logos/brentford.png", "color": "#E30613" },
+  { "id": "brighton", "league": "PL", "name": "Brighton & Hove Albion", "shortName": "Brighton", "tla": "BHA", "nameJa": "ブライトン&ホーヴ・アルビオン", "wikipediaTitle": "Brighton & Hove Albion F.C.", "logo": "/logos/brighton.png", "color": "#0057B8" },
+  { "id": "chelsea", "league": "PL", "name": "Chelsea", "shortName": "Chelsea", "tla": "CHE", "nameJa": "チェルシー", "wikipediaTitle": "Chelsea F.C.", "logo": "/logos/chelsea.png", "color": "#034694" },
+  { "id": "coventry-city", "league": "PL", "name": "Coventry City", "shortName": "Coventry", "tla": "COV", "nameJa": "コヴェントリー・シティ", "wikipediaTitle": "Coventry City F.C.", "logo": "/logos/coventry-city.png", "color": "#3AA9DE" },
+  { "id": "crystal-palace", "league": "PL", "name": "Crystal Palace", "shortName": "Crystal Palace", "tla": "CRY", "nameJa": "クリスタル・パレス", "wikipediaTitle": "Crystal Palace F.C.", "logo": "/logos/crystal-palace.png", "color": "#1B458F" },
+  { "id": "everton", "league": "PL", "name": "Everton", "shortName": "Everton", "tla": "EVE", "nameJa": "エヴァートン", "wikipediaTitle": "Everton F.C.", "logo": "/logos/everton.png", "color": "#003399" },
+  { "id": "fulham", "league": "PL", "name": "Fulham", "shortName": "Fulham", "tla": "FUL", "nameJa": "フラム", "wikipediaTitle": "Fulham F.C.", "logo": "/logos/fulham.png", "color": "#000000" },
+  { "id": "hull-city", "league": "PL", "name": "Hull City", "shortName": "Hull City", "tla": "HUL", "nameJa": "ハル・シティ", "wikipediaTitle": "Hull City A.F.C.", "logo": "/logos/hull-city.png", "color": "#D9822B" },
+  { "id": "ipswich-town", "league": "PL", "name": "Ipswich Town", "shortName": "Ipswich", "tla": "IPS", "nameJa": "イプスウィッチ・タウン", "wikipediaTitle": "Ipswich Town F.C.", "logo": "/logos/ipswich-town.png", "color": "#3A64A3" },
+  { "id": "leeds-united", "league": "PL", "name": "Leeds United", "shortName": "Leeds", "tla": "LEE", "nameJa": "リーズ・ユナイテッド", "wikipediaTitle": "Leeds United F.C.", "logo": "/logos/leeds-united.png", "color": "#1D428A" },
+  { "id": "liverpool", "league": "PL", "name": "Liverpool", "shortName": "Liverpool", "tla": "LIV", "nameJa": "リヴァプール", "wikipediaTitle": "Liverpool F.C.", "logo": "/logos/liverpool.png", "color": "#C8102E" },
+  { "id": "manchester-city", "league": "PL", "name": "Manchester City", "shortName": "Man City", "tla": "MCI", "nameJa": "マンチェスター・シティ", "wikipediaTitle": "Manchester City F.C.", "logo": "/logos/manchester-city.png", "color": "#4A90C8" },
+  { "id": "manchester-united", "league": "PL", "name": "Manchester United", "shortName": "Man Utd", "tla": "MUN", "nameJa": "マンチェスター・ユナイテッド", "wikipediaTitle": "Manchester United F.C.", "logo": "/logos/manchester-united.png", "color": "#DA291C" },
+  { "id": "newcastle-united", "league": "PL", "name": "Newcastle United", "shortName": "Newcastle", "tla": "NEW", "nameJa": "ニューカッスル・ユナイテッド", "wikipediaTitle": "Newcastle United F.C.", "logo": "/logos/newcastle-united.png", "color": "#241F20" },
+  { "id": "nottingham-forest", "league": "PL", "name": "Nottingham Forest", "shortName": "Nott'm Forest", "tla": "NFO", "nameJa": "ノッティンガム・フォレスト", "wikipediaTitle": "Nottingham Forest F.C.", "logo": "/logos/nottingham-forest.png", "color": "#DD0000" },
+  { "id": "sunderland", "league": "PL", "name": "Sunderland", "shortName": "Sunderland", "tla": "SUN", "nameJa": "サンダーランド", "wikipediaTitle": "Sunderland A.F.C.", "logo": "/logos/sunderland.png", "color": "#EB172B" },
+  { "id": "tottenham-hotspur", "league": "PL", "name": "Tottenham Hotspur", "shortName": "Spurs", "tla": "TOT", "nameJa": "トッテナム・ホットスパー", "wikipediaTitle": "Tottenham Hotspur F.C.", "logo": "/logos/tottenham-hotspur.png", "color": "#132257" }
+]
