@@ -5,6 +5,7 @@ import type { Lottery, RoomView } from "../../game";
 import { LOTTERY_MS } from "../../shared/room";
 import type { Players } from "../hooks/usePlayers";
 import { ClubBadge } from "./ClubBadge";
+import { Dialog } from "./ui";
 
 /** カードを1枚めくるごとの間隔 */
 const FLIP_INTERVAL_MS = 350;
@@ -32,10 +33,15 @@ export function RevealOverlay({ view, players }: { view: RoomView; players: Play
   if (!reveal || (view.phase !== "revealing" && view.phase !== "lottery")) return null;
   const isRepick = reveal.picks.length < view.participants.length;
 
+  // 演出はサーバーが時間で進めるので、自分では閉じられないモーダルにする（背面の操作もできない）
   return (
-    <div className="fixed inset-0 z-30 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm">
-      <div className="flex w-full max-w-md flex-col gap-4 text-white">
-        <h2 className="text-center text-lg font-bold">
+    <Dialog
+      closedBy="none"
+      labelledBy="reveal-title"
+      className="m-auto w-[calc(100%-2rem)] max-w-md bg-transparent p-0 text-white outline-none backdrop:bg-slate-900/80 backdrop:backdrop-blur-sm"
+    >
+      <div className="flex flex-col gap-4">
+        <h2 id="reveal-title" className="text-center text-lg font-bold">
           ラウンド {reveal.round}
           {isRepick ? " 再指名" : ""}
           {view.phase === "revealing" ? " 一斉公開" : " 抽選"}
@@ -46,7 +52,7 @@ export function RevealOverlay({ view, players }: { view: RoomView; players: Play
           <Lotteries key={`l${reveal.round}-${reveal.picks.length}`} view={view} players={players} />
         )}
       </div>
-    </div>
+    </Dialog>
   );
 }
 

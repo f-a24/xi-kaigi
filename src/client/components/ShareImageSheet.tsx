@@ -1,14 +1,15 @@
 // 自分の11人の画像のプレビューと、保存・シェア（F11）
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { Players } from "../hooks/usePlayers";
 import { canShareFile, downloadBlob, renderTeamImage, type Team } from "../lib/teamImage";
-import { Button } from "./ui";
+import { Button, Dialog } from "./ui";
 
 const FILENAME = "xi-kaigi.png";
 
 export function ShareImageSheet({ team, players, onClose }: { team: Team; players: Players; onClose: () => void }) {
   const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
   const [failed, setFailed] = useState(false);
+  const titleId = useId();
 
   useEffect(() => {
     let url: string | null = null;
@@ -40,9 +41,15 @@ export function ShareImageSheet({ team, players, onClose }: { team: Team; player
   };
 
   return (
-    <div className="fixed inset-0 z-30 flex items-center justify-center bg-slate-900/80 p-4" onClick={onClose}>
-      <div className="flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-white p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <h2 className="font-bold">画像で保存・シェア</h2>
+    <Dialog
+      onClose={onClose}
+      labelledBy={titleId}
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-4 text-slate-900 shadow-xl backdrop:bg-slate-900/80"
+    >
+      <div className="flex flex-col gap-3">
+        <h2 id={titleId} className="font-bold">
+          画像で保存・シェア
+        </h2>
         <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg bg-slate-100">
           {image ? (
             <img src={image.url} alt={`${team.name} のベスト11`} className="h-full w-full object-contain" />
@@ -59,10 +66,10 @@ export function ShareImageSheet({ team, players, onClose }: { team: Team; player
           画像を保存
         </Button>
         <p className="text-center text-xs text-slate-500">保存できないときは、画像を長押しして保存してください</p>
-        <button onClick={onClose} className="py-1 text-sm text-slate-500">
-          閉じる
-        </button>
+        <form method="dialog" className="flex flex-col">
+          <button className="py-1 text-sm text-slate-500">閉じる</button>
+        </form>
       </div>
-    </div>
+    </Dialog>
   );
 }

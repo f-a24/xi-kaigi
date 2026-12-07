@@ -1,5 +1,5 @@
 // 画面で共通に使う小さな部品
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { CLUB_LIMITS, type ClubLimit } from "../../game";
 import { errorMessage } from "../../shared/messages";
 
@@ -24,6 +24,120 @@ export function Button({
     />
   );
 }
+
+/**
+ * 閉じ方（HTML の closedby 属性と同じ値）。
+ * any：Esc・戻る操作・外側のタップで閉じる／closerequest：Esc・戻る操作だけ／none：閉じられない（演出中など）
+ */
+export type ClosedBy = "any" | "closerequest" | "none";
+
+/**
+ * ネイティブの <dialog> をモーダルで開く（showModal）。表示している間だけ描画する使い方をする。
+ * フォーカスの閉じ込め・背面の操作不可・Esc はブラウザに任せる。
+ * 閉じるボタンは <form method="dialog"> の中に置くと、閉じたあとに onClose が呼ばれ、フォーカスも元のボタンに戻る。
+ * 開いたときに最初にフォーカスする要素には data-autofocus を付ける（なければ最初のボタンなど）
+ */
+export function Dialog({
+  onClose,
+  closedBy = "any",
+  labelledBy,
+  className = "",
+  children,
+}: {
+  onClose?: () => void;
+  closedBy?: ClosedBy;
+  /** 見出しの id（aria-labelledby） */
+  labelledBy?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current!;
+    dialog.setAttribute("closedby", closedBy);
+    // Strict Mode で2回呼ばれても開き直さない。
+    // 閉じるときに close() は呼ばない（取り外せばブラウザが閉じる。close イベントで親の状態が変わるのを防ぐ）
+    if (!dialog.open) {
+      dialog.showModal();
+      // React の autoFocus は HTML の autofocus 属性にならないので、最初のフォーカスは data-autofocus で指定する
+      dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    }
+
+    // closedby="any" に対応していないブラウザ（Safari など）では、外側で押して外側で離したら閉じる
+    if (closedBy !== "any" || "closedBy" in HTMLDialogElement.prototype) return;
+    const outside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    const down = (e: PointerEvent) => (pressedOutside = e.target === dialog && outside(e));
+    const up = (e: PointerEvent) => {
+      if (pressedOutside && e.target === dialog && outside(e)) dialog.close();
+      pressedOutside = false;
+    };
+    dialog.addEventListener("pointerdown", down);
+    dialog.addEventListener("pointerup", up);
+    return () => {
+      dialog.removeEventListener("pointerdown", down);
+      dialog.removeEventListener("pointerup", up);
+    };
+  }, [closedBy]);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={labelledBy}
+      // React は close・cancel を親にも伝えるので、中に重ねたダイアログ（確認など）のものは無視する
+      onClose={(e) => e.target === e.currentTarget && onClose?.()}
+      // closedby="none" に対応していないブラウザでも、Esc で閉じないようにする
+      onCancel={(e) => e.target === e.currentTarget && closedBy === "none" && e.preventDefault()}
+      className={className}
+    >
+      {children}
+    </dialog>
+  );
+}
+
+/** 取り消せない操作の前の確認（window.confirm の代わり）。安全な「やめる」に最初のフォーカスを置く */
+export function ConfirmDialog({
+  title,
+  children,
+  confirmLabel,
+  onConfirm,
+  onClose,
+}: {
+  title: string;
+  children: ReactNode;
+  confirmLabel: string;
+  onConfirm: () => void;
+  onClose: () => void;
+}) {
+  const titleId = useId();
+  return (
+    <Dialog onClose={onClose} closedBy="closerequest" labelledBy={titleId} className={SHEET_CLASS}>
+      <form method="dialog" className="flex flex-col gap-3">
+        <h2 id={titleId} className="font-bold">
+          {title}
+        </h2>
+        <div className="text-sm text-slate-600">{children}</div>
+        <button
+          onClick={onConfirm}
+          className="rounded-lg bg-rose-600 px-4 py-3 font-bold text-white hover:bg-rose-700"
+        >
+          {confirmLabel}
+        </button>
+        <Button variant="secondary" data-autofocus>
+          やめる
+        </Button>
+      </form>
+    </Dialog>
+  );
+}
+
+/** 画面の下から出るシート型のダイアログの見た目 */
+export const SHEET_CLASS =
+  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-2xl bg-white p-4 pb-6 text-slate-900 shadow-xl backdrop:bg-slate-900/40";
 
 export function ErrorText({ error }: { error: string | null }) {
   if (!error) return null;

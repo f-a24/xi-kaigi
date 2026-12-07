@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import type { RoomView } from "../../game";
 import { ROOM_ID_PATTERN, type MembershipResponse, type RoomError as RoomErrorCode } from "../../shared/room";
@@ -125,19 +125,37 @@ function hideLotteryResults(view: RoomView): RoomView {
   return { ...view, acquisitions: view.acquisitions.filter((a) => !contested.has(a.playerId)) };
 }
 
-/** 操作のエラーを数秒だけ表示する */
+/**
+ * 操作のエラーを数秒だけ表示する。
+ * popover="manual" で最前面（top layer）に出すので、モーダルの演出やシートが開いていても隠れない
+ */
 function ToastError({ error }: { error: { error: string; at: number } | null }) {
   const [visible, setVisible] = useState<typeof error>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!error) return;
     setVisible(error);
     const timer = setTimeout(() => setVisible(null), 4000);
     return () => clearTimeout(timer);
   }, [error]);
-  if (!visible) return null;
+  useEffect(() => {
+    const toast = ref.current;
+    if (!toast) return;
+    if (!visible) toast.hidePopover();
+    // モーダルを開いたあとに出し直すと、そのモーダルより前に出る
+    else if (!toast.matches(":popover-open")) toast.showPopover();
+    else {
+      toast.hidePopover();
+      toast.showPopover();
+    }
+  }, [visible]);
   return (
-    <div className="fixed inset-x-4 bottom-4 z-20 mx-auto max-w-md rounded-lg bg-white p-3 shadow-lg">
-      <ErrorText error={visible.error} />
+    <div
+      ref={ref}
+      popover="manual"
+      className="inset-x-4 top-auto bottom-4 mx-auto mb-0 w-auto max-w-md rounded-lg border-0 bg-white p-3 shadow-lg"
+    >
+      {visible && <ErrorText error={visible.error} />}
     </div>
   );
 }

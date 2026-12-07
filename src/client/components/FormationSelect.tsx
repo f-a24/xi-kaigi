@@ -1,7 +1,7 @@
 // S4：フォーメーション選択（F4）。全員が選び終えたらサーバーがラウンド1に進める
 import { useState } from "react";
 import { FORMATION_IDS, FORMATIONS, type FormationId, type RoomView } from "../../game";
-import { canKick, confirmKick } from "./HostActions";
+import { canKick, KickConfirmDialog } from "./HostActions";
 import { pitchRows } from "./Pitch";
 import { Button, Page } from "./ui";
 
@@ -19,6 +19,7 @@ export function FormationSelect({
   const chosen = me?.formation ?? null;
   const [selected, setSelected] = useState<FormationId>(chosen ?? "4-4-2");
   const waiting = view.participants.filter((p) => p.formation === null);
+  const [kickTarget, setKickTarget] = useState<string | null>(null);
 
   return (
     <Page>
@@ -73,7 +74,7 @@ export function FormationSelect({
               </span>
               {isHost && canKick(view, p.id) && (
                 <button
-                  onClick={() => confirmKick(view, p.id, onKick)}
+                  onClick={() => setKickTarget(p.id)}
                   className="shrink-0 rounded px-2 py-0.5 text-xs text-rose-700 ring-1 ring-rose-300"
                 >
                   外す
@@ -83,6 +84,9 @@ export function FormationSelect({
           ))}
         </ul>
       </section>
+      {kickTarget && (
+        <KickConfirmDialog view={view} targetId={kickTarget} onKick={onKick} onClose={() => setKickTarget(null)} />
+      )}
     </Page>
   );
 }

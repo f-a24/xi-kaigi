@@ -50,8 +50,10 @@ export function Draft({
         ).map(([id, label]) => (
           <button
             key={id}
+            type="button"
             onClick={() => setTab(id)}
-            className={`rounded-md py-1.5 ${tab === id ? "bg-white shadow-sm" : "text-slate-600"}`}
+            aria-pressed={tab === id}
+            className="rounded-md py-1.5 text-slate-600 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-sm"
           >
             {label}
           </button>

@@ -59,14 +59,17 @@ export function PlayerList({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="選手名で検索（日本語・英語）"
+        aria-label="選手名で検索"
         className="rounded-lg border border-slate-300 bg-white px-3 py-2"
       />
       <div className="grid grid-cols-5 gap-1">
         {(["ALL", ...POSITIONS] as const).map((pos) => (
           <button
             key={pos}
+            type="button"
             onClick={() => setPosition(pos)}
-            className={`flex flex-col items-center justify-center rounded-lg border py-1 text-sm leading-tight ${position === pos ? "border-emerald-600 bg-emerald-600 font-bold text-white" : "border-slate-300 bg-white"}`}
+            aria-pressed={position === pos}
+            className="flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white py-1 text-sm leading-tight aria-pressed:border-emerald-600 aria-pressed:bg-emerald-600 aria-pressed:font-bold aria-pressed:text-white"
           >
             {pos === "ALL" ? "すべて" : pos}
             {pos !== "ALL" && <span className="text-[10px] opacity-75">空き{openCount[pos]}</span>}
@@ -77,6 +80,7 @@ export function PlayerList({
         <select
           value={clubId}
           onChange={(e) => setClubId(e.target.value)}
+          aria-label="クラブで絞り込む"
           className="min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
         >
           <option value="">すべてのクラブ</option>

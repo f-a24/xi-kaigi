@@ -1,8 +1,28 @@
 @import "tailwindcss";
 
-/* 画面全体の背景 */
-body {
-  @apply bg-slate-50 text-slate-900;
+@layer base {
+  :root {
+    /* チェックボックスなどのブラウザ標準の部品も、アプリの色にそろえる */
+    accent-color: var(--color-emerald-600);
+    color-scheme: light;
+  }
+
+  /* 画面全体の背景 */
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  /*
+   * モーダルの中をスクロールしきっても、後ろのページがスクロールしないようにする
+   * （body を overflow: hidden で固定する代わり）
+   */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
 }
 
 /* 公開・抽選の演出（S6） */
