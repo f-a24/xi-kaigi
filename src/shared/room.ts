@@ -58,7 +58,7 @@ export type ClientMessage =
   | { type: "hello"; token: string }
   /** ホストがドラフトを開始する（F3） */
   | { type: "start" }
-  /** フォーメーションを選ぶ（F4）。全員が選び終えるまでは選び直せる */
+  /** フォーメーションを選ぶ（F4）。全員が選び終えるまでは選び直せる。指名中も、確定前なら変えられる */
   | { type: "formation"; formation: FormationId }
   /** 伏せて指名を確定する（F6・F9） */
   | { type: "pick"; playerId: string }

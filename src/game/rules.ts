@@ -1,7 +1,7 @@
 // 指名できる選手の判定（SPEC §3.2）
 // サーバーの検証とクライアントの絞り込み表示（F5）の両方で使う
 import type { Position } from "../shared/data";
-import { formationSlots } from "./formations";
+import { formationSlots, type FormationId } from "./formations";
 import type { Catalog, CatalogPlayer, GameState, Participant } from "./types";
 
 /**
@@ -125,4 +125,53 @@ export function pickBlocker(
 export function eligiblePlayers(state: RulesState, participantId: string, catalog: Catalog): CatalogPlayer[] {
   const ctx = pickContext(state, participantId, catalog);
   return [...catalog.values()].filter((p) => ctx.blocker(p) === null);
+}
+
+/**
+ * フォーメーションを変えたときの、獲得済みの選手の新しい枠（選手 ID → 枠の番号）。
+ * 主ポジション → 経験ポジションの順に枠を探し、全員を置ける割り当てを二部マッチングで求める。
+ * 全員は置けないなら null
+ */
+export function refitSlots(
+  state: Pick<RulesState, "acquisitions">,
+  participantId: string,
+  formation: FormationId,
+  catalog: Catalog,
+): Map<string, number> | null {
+  const slots = formationSlots(formation);
+  // いまの枠の順に並べ、同じポジションの中の並びをなるべく保つ
+  const mine = state.acquisitions.filter((a) => a.participantId === participantId).sort((a, b) => a.slot - b.slot);
+  if (mine.length > slots.length) return null;
+  const candidates = mine.map((a) => {
+    const positions = catalog.get(a.playerId)?.positions ?? [];
+    return positions.flatMap((pos) => slots.flatMap((p, i) => (p === pos ? [i] : [])));
+  });
+
+  const owner: (number | undefined)[] = Array(slots.length).fill(undefined);
+  const assign = (i: number, seen: Set<number>): boolean => {
+    // 空いている枠があればそこに置き、ほかの選手はできるだけ動かさない
+    const free = candidates[i]!.find((slot) => !seen.has(slot) && owner[slot] === undefined);
+    if (free !== undefined) {
+      owner[free] = i;
+      return true;
+    }
+    for (const slot of candidates[i]!) {
+      if (seen.has(slot)) continue;
+      seen.add(slot);
+      if (owner[slot] === undefined || assign(owner[slot]!, seen)) {
+        owner[slot] = i;
+        return true;
+      }
+    }
+    return false;
+  };
+  for (let i = 0; i < mine.length; i++) {
+    if (!assign(i, new Set())) return null;
+  }
+
+  const result = new Map<string, number>();
+  owner.forEach((i, slot) => {
+    if (i !== undefined) result.set(mine[i]!.playerId, slot);
+  });
+  return result;
 }

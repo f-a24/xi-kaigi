@@ -3,6 +3,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { loadPlayers } from "./players";
 import {
+  changeFormation,
   chooseFormation,
   confirmPick,
   createRoom,
@@ -167,7 +168,13 @@ export class Room extends DurableObject<Env> {
         return this.apply(ws, start(this.state, participantId));
       }
       case "formation":
-        return this.apply(ws, chooseFormation(this.state, participantId, message.formation));
+        // ドラフトが始まったあとは、獲得済みの選手を置き直して変更する
+        return this.apply(
+          ws,
+          this.state.phase === "formation"
+            ? chooseFormation(this.state, participantId, message.formation)
+            : changeFormation(this.state, participantId, message.formation, this.getCatalog()),
+        );
       case "pick":
         return this.apply(ws, confirmPick(this.state, participantId, message.playerId, this.getCatalog()));
       case "move":

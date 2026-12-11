@@ -92,7 +92,7 @@ export function FormationSelect({
 }
 
 /** フォーメーションの形を点で示す小さなピッチ */
-function MiniPitch({ formation }: { formation: FormationId }) {
+export function MiniPitch({ formation }: { formation: FormationId }) {
   return (
     <div className="flex aspect-[3/4] w-full flex-col justify-around rounded-md bg-emerald-600 py-1">
       {pitchRows(formation).map((row, i) => (

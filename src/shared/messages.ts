@@ -13,6 +13,7 @@ export const ERROR_MESSAGES: Record<RoomError, string> = {
   cannot_kick_host: "ホストは外せません",
   invalid_formation: "そのフォーメーションは選べません",
   not_in_formation: "いまはフォーメーションを選べません",
+  formation_unfit: "獲得した選手が収まらないため、そのフォーメーションには変えられません",
   not_picking: "いまは指名できません",
   not_your_turn: "いまはあなたの指名の番ではありません",
   already_confirmed: "指名はすでに確定しています",

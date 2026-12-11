@@ -2,7 +2,7 @@
 // すべて純粋関数で、受け取った状態は書き換えずに新しい状態を返す。
 // 乱数（抽選・ランダム代理指名）は引数の rng から引く。
 import { isFormationId } from "./formations";
-import { eligiblePlayers, movableSlots, openSlots, pickBlocker, slotFor } from "./rules";
+import { eligiblePlayers, movableSlots, openSlots, pickBlocker, refitSlots, slotFor } from "./rules";
 import type { Catalog, GameError, GameState, Lottery, Result, Reveal, RoomSettings, Rng } from "./types";
 
 export const ROUNDS = 11;
@@ -84,6 +84,27 @@ export function chooseFormation(state: GameState, participantId: string, formati
   if (!me) return fail("not_participant");
   me.formation = formation;
   return ok(startDraftIfReady(next));
+}
+
+/**
+ * 指名中にフォーメーションを変える。獲得済みの選手は新しいフォーメーションの枠に置き直す。
+ * 伏せ指名を確定したあとは、公開まで変えられない（確定した選手の枠がなくなるのを防ぐ）
+ */
+export function changeFormation(state: GameState, participantId: string, formation: unknown, catalog: Catalog): Result {
+  if (state.phase !== "picking") return fail("not_in_formation");
+  if (!isFormationId(formation)) return fail("invalid_formation");
+  const me = state.participants.find((p) => p.id === participantId);
+  if (!me) return fail("not_participant");
+  if (state.pendingPicks[participantId] !== undefined) return fail("already_confirmed");
+  if (me.formation === formation) return ok(state);
+  const slots = refitSlots(state, participantId, formation, catalog);
+  if (!slots) return fail("formation_unfit");
+  const next = structuredClone(state);
+  next.participants.find((p) => p.id === participantId)!.formation = formation;
+  for (const a of next.acquisitions) {
+    if (a.participantId === participantId) a.slot = slots.get(a.playerId)!;
+  }
+  return ok(next);
 }
 
 function startDraftIfReady(state: GameState): GameState {

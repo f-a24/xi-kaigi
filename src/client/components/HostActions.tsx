@@ -148,7 +148,7 @@ function ProxyPickSheet({
   onClose: () => void;
 }) {
   const target = view.participants.find((p) => p.id === targetId)!;
-  const { ctx, statusOf, openCount } = usePickStatus(view, targetId, players);
+  const { ctx, canPick, openCount } = usePickStatus(view, targetId, players);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const titleId = useId();
   const selected = selectedId ? players.player(selectedId) : undefined;
@@ -172,7 +172,7 @@ function ProxyPickSheet({
         </header>
         <PlayerList
           players={players}
-          statusOf={statusOf}
+          canPick={canPick}
           openCount={openCount}
           selectedId={selectable?.id ?? null}
           onSelect={setSelectedId}

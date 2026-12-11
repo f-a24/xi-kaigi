@@ -88,6 +88,7 @@ function ConnectedRoom({
         <>
           <Draft view={hideLotteryResults(view)} players={players} onPick={(playerId) => send({ type: "pick", playerId })}
             onMove={move}
+            onFormation={(formation) => send({ type: "formation", formation })}
             host={host}
           />
           <RevealOverlay view={view} players={players} />

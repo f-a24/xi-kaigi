@@ -1,10 +1,11 @@
 // S5：ドラフト（F5・F6・F9）。自分のピッチと選手リストから、伏せて指名を確定する
 import { useState } from "react";
-import { ROUNDS, type RoomView } from "../../game";
+import { FORMATION_IDS, refitSlots, ROUNDS, type FormationId, type RoomView } from "../../game";
 import { usePickStatus } from "../hooks/usePickStatus";
 import { useSlotMover } from "../hooks/useSlotMover";
 import type { Players } from "../hooks/usePlayers";
 import { ClubBadge } from "./ClubBadge";
+import { MiniPitch } from "./FormationSelect";
 import { HostActionSheet, type HostOperations } from "./HostActions";
 import { Pitch } from "./Pitch";
 import { PlayerList } from "./PlayerList";
@@ -17,12 +18,14 @@ export function Draft({
   players,
   onPick,
   onMove,
+  onFormation,
   host,
 }: {
   view: RoomView;
   players: Players | null;
   onPick: (playerId: string) => void;
   onMove: (from: number, to: number) => void;
+  onFormation: (formation: FormationId) => void;
   host: HostOperations;
 }) {
   const [tab, setTab] = useState<Tab>("pick");
@@ -63,7 +66,9 @@ export function Draft({
       {!players ? (
         <p className="py-8 text-center text-slate-500">選手データを読み込んでいます…</p>
       ) : tab === "pick" ? (
-        me?.formation && <PickPanel view={view} players={players} onPick={onPick} onMove={onMove} />
+        me?.formation && (
+          <PickPanel view={view} players={players} onPick={onPick} onMove={onMove} onFormation={onFormation} />
+        )
       ) : (
         <TeamsPanel view={view} players={players} />
       )}
@@ -120,17 +125,19 @@ function PickPanel({
   players,
   onPick,
   onMove,
+  onFormation,
 }: {
   view: RoomView;
   players: Players;
   onPick: (id: string) => void;
   onMove: (from: number, to: number) => void;
+  onFormation: (formation: FormationId) => void;
 }) {
   const mover = useSlotMover(view, players, onMove);
   const me = view.participants.find((p) => p.id === view.meId)!;
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const { ctx, statusOf, openCount } = usePickStatus(view, view.meId, players);
+  const { ctx, canPick, openCount } = usePickStatus(view, view.meId, players);
 
   const myTurn = view.phase === "picking" && view.pickerIds.includes(view.meId);
   const confirmed = view.myPick ? players.player(view.myPick) : undefined;
@@ -140,6 +147,7 @@ function PickPanel({
 
   return (
     <>
+      <FormationChanger view={view} players={players} current={me.formation!} onChange={onFormation} />
       <Pitch
         formation={me.formation!}
         acquisitions={view.acquisitions.filter((a) => a.participantId === view.meId)}
@@ -154,7 +162,7 @@ function PickPanel({
       )}
       <PlayerList
         players={players}
-        statusOf={statusOf}
+        canPick={canPick}
         openCount={openCount}
         selectedId={selectable?.id ?? null}
         onSelect={setSelectedId}
@@ -196,6 +204,75 @@ function PickPanel({
         </div>
       </div>
     </>
+  );
+}
+
+/**
+ * 指名中にフォーメーションを変える。獲得済みの選手は新しい枠に置き直される。
+ * 指名を確定したあと（公開まで）と、獲得済みの選手が収まらないフォーメーションには変えられない
+ */
+function FormationChanger({
+  view,
+  players,
+  current,
+  onChange,
+}: {
+  view: RoomView;
+  players: Players;
+  current: FormationId;
+  onChange: (formation: FormationId) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const locked = view.phase !== "picking" || view.myPick !== null;
+
+  return (
+    <section className="rounded-xl bg-white px-3 py-2 shadow-sm">
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-slate-600">フォーメーション</span>
+        <span className="font-bold">{current}</span>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          disabled={locked}
+          className="ml-auto rounded-md px-2 py-1 text-sm text-emerald-700 ring-1 ring-emerald-600 disabled:text-slate-400 disabled:ring-slate-300"
+        >
+          {open && !locked ? "閉じる" : "変更"}
+        </button>
+      </div>
+      {locked && view.myPick !== null && (
+        <p className="mt-1 text-xs text-slate-500">指名を確定したので、公開が終わるまで変更できません</p>
+      )}
+      {open && !locked && (
+        <>
+          <div className="mt-2 grid grid-cols-6 gap-1.5">
+            {FORMATION_IDS.map((id) => {
+              const fits = id === current || refitSlots(view, view.meId, id, players.catalog) !== null;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  disabled={!fits}
+                  aria-pressed={id === current}
+                  onClick={() => {
+                    if (id !== current) onChange(id);
+                    setOpen(false);
+                  }}
+                  title={fits ? undefined : "獲得した選手が収まりません"}
+                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-[11px] font-bold disabled:opacity-35 ${id === current ? "border-emerald-600" : "border-transparent bg-slate-50"}`}
+                >
+                  <MiniPitch formation={id} />
+                  {id}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-1.5 text-xs text-slate-500">
+            獲得済みの選手は、新しいフォーメーションの枠に自動で置き直されます（経験ポジションの枠に移ることもあります）
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  changeFormation,
   chooseFormation,
   confirmPick,
   createRoom,
@@ -16,7 +17,7 @@ import {
   start,
   type GameState,
 } from "../../src/game";
-import { errorOf, fixedRng, lobby, makeCatalog, picking, unwrap } from "./helpers";
+import { catalogOf, errorOf, fixedRng, lobby, makeCatalog, picking, unwrap } from "./helpers";
 
 const catalog = makeCatalog();
 
@@ -103,6 +104,58 @@ describe("フォーメーション選択", () => {
     const state = unwrap(start(lobby(["a", "b"]), "a"));
     expect(errorOf(chooseFormation(state, "a", "2-3-5"))).toBe("invalid_formation");
     expect(errorOf(chooseFormation(state, "z", "4-4-2"))).toBe("not_participant");
+  });
+});
+
+
+describe("指名中のフォーメーション変更", () => {
+  /** a が 4-3-3 で FW を3人そろえた状態（ラウンド4の指名待ち） */
+  function threeForwards(): GameState {
+    let state = picking(["a", "b"]);
+    for (const [n, b] of [[1, "c2-GK-1"], [3, "c4-DF-1"], [5, "c6-DF-1"]] as const) {
+      state = proceedToPicking(pickAll(state, { a: `c${n}-FW-1`, b }));
+    }
+    return state;
+  }
+
+  it("獲得済みの選手を新しい枠に置き直す", () => {
+    const state = unwrap(changeFormation(threeForwards(), "a", "3-4-3", catalog));
+    expect(state.participants[0]!.formation).toBe("3-4-3");
+    // 3-4-3 の FW は枠 8〜10
+    const slots = state.acquisitions.filter((a) => a.participantId === "a").map((a) => a.slot);
+    expect(slots).toEqual([8, 9, 10]);
+    // 相手の枠はそのまま
+    expect(state.acquisitions.filter((a) => a.participantId === "b").map((a) => a.slot)).toEqual([0, 1, 2]);
+  });
+
+  it("獲得済みの選手が収まらないフォーメーションには変えられない", () => {
+    expect(errorOf(changeFormation(threeForwards(), "a", "4-4-2", catalog))).toBe("formation_unfit");
+  });
+
+  it("経験ポジションの枠も使って収める", () => {
+    const flexible = catalogOf([
+      ...catalog.values(),
+      { id: "x-FWMF", clubId: "x", positions: ["FW", "MF"] },
+    ]);
+    let state = picking(["a", "b"]);
+    for (const [a, b] of [["c1-FW-1", "c2-GK-1"], ["c3-FW-1", "c4-DF-1"], ["x-FWMF", "c6-DF-1"]] as const) {
+      for (const [id, p] of Object.entries({ a, b })) state = unwrap(confirmPick(state, id, p, flexible));
+      state = proceedToPicking(unwrap(reveal(state, flexible, fixedRng(0))));
+    }
+    state = unwrap(changeFormation(state, "a", "4-4-2", flexible));
+    const slotOf = (id: string) => state.acquisitions.find((a) => a.playerId === id)!.slot;
+    // 4-4-2：MF は枠 5〜8、FW は枠 9〜10
+    expect([slotOf("c1-FW-1"), slotOf("c3-FW-1")]).toEqual([9, 10]);
+    expect(slotOf("x-FWMF")).toBe(5);
+  });
+
+  it("指名を確定したあとと、ドラフトの前後には変えられない", () => {
+    const confirmed = unwrap(confirmPick(picking(["a", "b"]), "a", "c1-FW-1", catalog));
+    expect(errorOf(changeFormation(confirmed, "a", "4-4-2", catalog))).toBe("already_confirmed");
+    // 確定していない人は変えられる
+    expect(errorOf(changeFormation(confirmed, "b", "4-4-2", catalog))).toBeNull();
+    expect(errorOf(changeFormation(lobby(["a", "b"]), "a", "4-4-2", catalog))).toBe("not_in_formation");
+    expect(errorOf(changeFormation(picking(["a", "b"]), "a", "2-3-5", catalog))).toBe("invalid_formation");
   });
 });
 

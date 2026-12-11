@@ -93,6 +93,7 @@ export type GameError =
   // フォーメーション
   | "invalid_formation"
   | "not_in_formation"
+  | "formation_unfit"
   // 指名
   | "not_picking"
   | "not_your_turn"

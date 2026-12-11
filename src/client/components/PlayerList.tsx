@@ -1,9 +1,8 @@
 // S5 の選手リスト（F5）。名前で検索し、ポジション・クラブで絞り込む。
-// 指名できない選手も、理由を添えて選べない状態で表示する
+// 獲得済み・枠なし・チーム上限などで指名できない選手は出さない
 import { useDeferredValue, useMemo, useState } from "react";
 import { POSITIONS, type Position } from "../../shared/data";
 import type { PlayerSummary } from "../../shared/api";
-import type { PickBlocker } from "../../game";
 import type { Players } from "../hooks/usePlayers";
 import { ClubBadge } from "./ClubBadge";
 
@@ -16,17 +15,16 @@ export function searchKey(text: string): string {
     .replace(/[\s・=＝.\-]/g, "");
 }
 
-export type PlayerStatus = { blocker: PickBlocker | null; ownerName?: string };
-
 export function PlayerList({
   players,
-  statusOf,
+  canPick,
   openCount,
   selectedId,
   onSelect,
 }: {
   players: Players;
-  statusOf: (p: PlayerSummary) => PlayerStatus;
+  /** 指名できる選手か（できない選手はリストに出さない） */
+  canPick: (p: PlayerSummary) => boolean;
   /** ポジションごとの空き枠の数 */
   openCount: Record<Position, number>;
   selectedId: string | null;
@@ -35,7 +33,6 @@ export function PlayerList({
   const [query, setQuery] = useState("");
   const [position, setPosition] = useState<Position | "ALL">("ALL");
   const [clubId, setClubId] = useState("");
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
   const deferredQuery = useDeferredValue(query);
 
   const keys = useMemo(
@@ -49,8 +46,7 @@ export function PlayerList({
     .filter((p) => position === "ALL" || p.positions.includes(position))
     .filter((p) => !clubId || p.clubId === clubId)
     .filter((p) => !key || keys.get(p.id)!.includes(key))
-    .map((p) => ({ player: p, status: statusOf(p) }))
-    .filter((r) => !onlyAvailable || r.status.blocker === null);
+    .filter(canPick);
 
   return (
     <section className="flex flex-col gap-2">
@@ -76,37 +72,29 @@ export function PlayerList({
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <select
-          value={clubId}
-          onChange={(e) => setClubId(e.target.value)}
-          aria-label="クラブで絞り込む"
-          className="min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
-        >
-          <option value="">すべてのクラブ</option>
-          {players.clubs.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.nameJa}
-            </option>
-          ))}
-        </select>
-        <label className="flex shrink-0 items-center gap-1 text-sm">
-          <input type="checkbox" checked={onlyAvailable} onChange={(e) => setOnlyAvailable(e.target.checked)} />
-          指名できる選手だけ
-        </label>
-      </div>
+      <select
+        value={clubId}
+        onChange={(e) => setClubId(e.target.value)}
+        aria-label="クラブで絞り込む"
+        className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+      >
+        <option value="">すべてのクラブ</option>
+        {players.clubs.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.nameJa}
+          </option>
+        ))}
+      </select>
 
-      <p className="text-xs text-slate-500">{rows.length}人</p>
+      <p className="text-xs text-slate-500">指名できる選手 {rows.length}人</p>
       <ul className="flex flex-col divide-y divide-slate-100 overflow-hidden rounded-xl bg-white shadow-sm">
-        {rows.map(({ player: p, status }) => {
-          const disabled = status.blocker !== null;
+        {rows.map((p) => {
           const selected = selectedId === p.id;
           return (
             <li key={p.id}>
               <button
-                disabled={disabled}
                 onClick={() => onSelect(p.id)}
-                className={`flex w-full items-center gap-2 px-3 py-2 text-left ${selected ? "bg-emerald-50 ring-2 ring-emerald-600 ring-inset" : ""} ${disabled ? "opacity-45" : "hover:bg-slate-50"}`}
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-slate-50 ${selected ? "bg-emerald-50 ring-2 ring-emerald-600 ring-inset" : ""}`}
               >
                 <ClubBadge club={players.club(p.clubId)} size={28} />
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -116,7 +104,6 @@ export function PlayerList({
                     {p.shirtNumber !== null && `・#${p.shirtNumber}`}
                   </span>
                 </span>
-                {disabled && <span className="shrink-0 text-xs text-slate-600">{blockerLabel(status)}</span>}
                 <span className="flex w-9 shrink-0 flex-col items-center rounded bg-slate-100 py-0.5 text-xs font-bold text-slate-700">
                   {p.position}
                   {p.positions.length > 1 && (
@@ -129,21 +116,8 @@ export function PlayerList({
             </li>
           );
         })}
-        {rows.length === 0 && <li className="p-4 text-center text-sm text-slate-500">見つかりませんでした</li>}
+        {rows.length === 0 && <li className="p-4 text-center text-sm text-slate-500">指名できる選手が見つかりませんでした</li>}
       </ul>
     </section>
   );
-}
-
-function blockerLabel(status: PlayerStatus): string {
-  switch (status.blocker) {
-    case "already_taken":
-      return status.ownerName ? `${status.ownerName}が獲得` : "獲得済み";
-    case "no_open_slot":
-      return "枠なし";
-    case "club_limit":
-      return "チーム上限";
-    default:
-      return "選べません";
-  }
 }
