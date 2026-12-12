@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { DEFAULT_SETTINGS, normalizeName, type ClubLimit } from "../../game";
 import { NameField } from "../components/NameField";
-import { Button, CLUB_LIMIT_OPTIONS, Credits, ErrorText, Page } from "../components/ui";
+import { Button, CLUB_LIMIT_OPTIONS, Credits, ErrorText, Masthead, Page } from "../components/ui";
 import { api } from "../lib/api";
 import { loadLastName, saveLastName, saveMembership } from "../lib/storage";
 
@@ -28,23 +28,22 @@ export function TopPage() {
 
   return (
     <Page>
-      <header>
-        <h1 className="text-3xl font-bold">イレブン会議</h1>
-        <p className="mt-2 text-slate-600">
+      <Masthead title={<span className="text-3xl">イレブン会議</span>} eyebrow="プレミアリーグ ドラフトゲーム">
+        <p>
           友達どうしでプレミアリーグの選手をドラフトして、自分のベスト11を作ろう。指名はみんな同時で、かぶったら抽選です。
         </p>
-      </header>
+      </Masthead>
 
-      <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm">
+      <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-md bg-white p-4">
         <h2 className="font-bold">ルームを作る</h2>
         <NameField value={name} onChange={setName} />
         <fieldset className="flex flex-col gap-1">
-          <legend className="text-sm font-bold text-slate-700">チーム上限（1クラブから獲得できる人数）</legend>
+          <legend className="text-sm font-bold text-ink">チーム上限（1クラブから獲得できる人数）</legend>
           <div className="mt-1 grid grid-cols-4 gap-2">
             {CLUB_LIMIT_OPTIONS.map((option) => (
               <label
                 key={String(option.value)}
-                className="cursor-pointer rounded-lg border border-slate-300 py-2 text-center text-sm has-checked:border-emerald-600 has-checked:bg-emerald-50 has-checked:font-bold"
+                className="cursor-pointer rounded-md border border-line bg-white py-2 text-center text-sm has-checked:border-ink has-checked:bg-ink has-checked:text-volt has-checked:font-bold"
               >
                 <input
                   type="radio"
@@ -64,7 +63,7 @@ export function TopPage() {
         <Button type="submit" disabled={submitting || normalizeName(name) === null}>
           {submitting ? "作成中…" : "ルームを作成"}
         </Button>
-        <p className="text-xs text-slate-500">作成したら、ルームの URL を友達に送って参加してもらいます（最大4人）。</p>
+        <p className="text-xs text-sub">作成したら、ルームの URL を友達に送って参加してもらいます（最大4人）。</p>
       </form>
 
       <Credits />

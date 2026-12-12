@@ -38,7 +38,7 @@ export function RevealOverlay({ view, players }: { view: RoomView; players: Play
     <Dialog
       closedBy="none"
       labelledBy="reveal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-md bg-transparent p-0 text-white outline-none backdrop:bg-slate-900/80 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-md bg-transparent p-0 text-white outline-none backdrop:bg-ink/85 backdrop:backdrop-blur-sm"
     >
       <div className="flex flex-col gap-4">
         <h2 id="reveal-title" className="text-center text-lg font-bold">
@@ -70,18 +70,18 @@ function RevealCards({ view, players }: { view: RoomView; players: Players | nul
         const conflict = conflicted.has(pick.playerId);
         return (
           <li key={pick.participantId} className="flex flex-col gap-1">
-            <span className="truncate text-center text-sm text-slate-300">{name}</span>
+            <span className="truncate text-center text-sm text-mute">{name}</span>
             <div
-              className={`flex animate-flip-in flex-col items-center gap-1 rounded-xl bg-white p-3 text-slate-900 shadow-lg ${elapsed >= verdictAt ? (conflict ? "ring-4 ring-rose-500" : "ring-4 ring-emerald-400") : ""}`}
+              className={`flex animate-flip-in flex-col items-center gap-1 rounded-md bg-white p-3 text-ink shadow-lg ${elapsed >= verdictAt ? (conflict ? "ring-4 ring-rose-500" : "ring-4 ring-volt") : ""}`}
               style={{ animationDelay: `${i * FLIP_INTERVAL_MS}ms` }}
             >
               <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={36} />
               <span className="line-clamp-2 text-center font-bold leading-tight">{player?.nameJa ?? "…"}</span>
-              <span className="text-xs text-slate-500">{player?.position}</span>
+              <span className="text-xs text-sub">{player?.position}</span>
             </div>
             {elapsed >= verdictAt && (
               <span
-                className={`animate-pop text-center text-sm font-bold ${conflict ? "text-rose-300" : "text-emerald-300"}`}
+                className={`animate-pop text-center text-sm font-bold ${conflict ? "text-rose-300" : "text-volt"}`}
               >
                 {conflict ? "競合！ 抽選へ" : "獲得！"}
               </span>
@@ -101,7 +101,7 @@ function Lotteries({ view, players }: { view: RoomView; players: Players | null 
   return (
     <>
       {lotteries.length > 1 && (
-        <p className="text-center text-sm text-slate-300">
+        <p className="text-center text-sm text-mute">
           {index + 1} / {lotteries.length}
         </p>
       )}
@@ -147,10 +147,10 @@ function Roulette({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-col items-center gap-1 rounded-xl bg-white px-6 py-3 text-slate-900 shadow-lg">
+      <div className="flex flex-col items-center gap-1 rounded-md bg-white px-6 py-3 text-ink shadow-lg">
         <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={40} />
         <span className="font-bold">{player?.nameJa ?? "…"}</span>
-        <span className="text-xs text-slate-500">を獲得するのは…</span>
+        <span className="text-xs text-sub">を獲得するのは…</span>
       </div>
       <ul className="flex w-full flex-col gap-2">
         {lottery.candidateIds.map((id, i) => {
@@ -160,7 +160,7 @@ function Roulette({
           return (
             <li
               key={id}
-              className={`flex items-center justify-between rounded-xl px-4 py-3 text-lg font-bold transition-colors duration-75 ${on ? "bg-amber-400 text-slate-900" : "bg-white/10 text-white"} ${isWinner ? "animate-pop ring-4 ring-amber-200" : ""} ${done && !isWinner ? "opacity-40" : ""}`}
+              className={`flex items-center justify-between rounded-md px-4 py-3 text-lg font-bold transition-colors duration-75 ${on ? "bg-amber-400 text-ink" : "bg-white/10 text-white"} ${isWinner ? "animate-pop ring-4 ring-amber-200" : ""} ${done && !isWinner ? "opacity-40" : ""}`}
             >
               <span className="truncate">{name}</span>
               {done && <span className="shrink-0 text-sm">{isWinner ? "獲得！" : "再指名へ"}</span>}

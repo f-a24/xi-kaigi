@@ -1,32 +1,37 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    /* チェックボックスなどのブラウザ標準の部品も、アプリの色にそろえる */
-    accent-color: var(--color-emerald-600);
-    color-scheme: light;
-  }
-
-  /* 画面全体の背景 */
-  body {
-    @apply bg-slate-50 text-slate-900;
-  }
-
-  /*
-   * モーダルの中をスクロールしきっても、後ろのページがスクロールしないようにする
-   * （body を overflow: hidden で固定する代わり）
-   */
-  dialog:modal {
-    overscroll-behavior: contain;
-  }
-  dialog::backdrop {
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
-}
-
-/* 公開・抽選の演出（S6） */
+/*
+ * アプリの色と書体（デザイントークン）。
+ * コンポーネントでは Tailwind の既定パレット（slate・emerald など）を直接使わず、ここで決めた名前を使う。
+ * 濃紺の地に白い文字、差し色は黄緑 1 色。状態の色（警告の amber・危険の rose など）だけは既定パレットを使う
+ */
 @theme {
+  /* 濃紺：見出しの帯・文字・主なボタン */
+  --color-ink: #0f1b33;
+  /* 濃紺の上で一段明るい面と、その上の区切り線 */
+  --color-ink-2: #1a2846;
+  --color-ink-line: #2a3a5c;
+  /* 濃紺の上の、補足の文字 */
+  --color-ink-sub: #9aa7c0;
+  /* 差し色の黄緑。濃紺の上か、濃紺の文字と組み合わせて使う（白地の上の文字には使わない） */
+  --color-volt: #e8ff3a;
+  /* 画面の地・白い面の上の区切り線 */
+  --color-paper: #eef0f4;
+  --color-line: #d5dae3;
+  /* 白地の上の、補足の文字と目立たせない文字 */
+  --color-sub: #5b6680;
+  --color-mute: #8a93a8;
+  /* 接続中の印 */
+  --color-ok: #1fbf6a;
+  /* ピッチの芝 */
+  --color-pitch: #1d6b45;
+  --color-pitch-stripe: #217a4f;
+
+  /* 本文は Noto Sans JP、数字（ラウンド・背番号・時間）は細長い Barlow Condensed */
+  --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Barlow Condensed", "Noto Sans JP", ui-sans-serif, sans-serif;
+
+  /* 公開・抽選の演出（S6） */
   --animate-flip-in: flip-in 0.5s ease-out both;
   --animate-pop: pop 0.35s ease-out both;
 
@@ -54,4 +59,39 @@
       opacity: 1;
     }
   }
+}
+
+@layer base {
+  :root {
+    /* チェックボックスなどのブラウザ標準の部品も、アプリの色にそろえる */
+    accent-color: var(--color-ink);
+    color-scheme: light;
+  }
+
+  /* 画面全体の背景 */
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+
+  /*
+   * モーダルの中をスクロールしきっても、後ろのページがスクロールしないようにする
+   * （body を overflow: hidden で固定する代わり）
+   */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ピッチの芝。刈り目の縞を横に入れる */
+@utility bg-turf {
+  background-color: var(--color-pitch);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-pitch) 0 10%,
+    var(--color-pitch-stripe) 10% 20%
+  );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MAX_PARTICIPANTS, MIN_PARTICIPANTS, type RoomView } from "../../game";
-import { Button, clubLimitLabel, Credits, Page } from "./ui";
+import { Button, clubLimitLabel, Credits, Masthead, Page } from "./ui";
 
 // S3：ロビー（F3）。参加者の一覧をリアルタイムに表示し、ホストだけが開始できる
 export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }) {
@@ -9,17 +9,14 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
 
   return (
     <Page>
-      <header>
-        <p className="text-sm text-slate-500">イレブン会議</p>
-        <h1 className="text-2xl font-bold">ロビー</h1>
-      </header>
+      <Masthead title="ロビー" />
 
       <ShareUrl />
 
-      <section className="rounded-xl bg-white p-4 shadow-sm">
+      <section className="rounded-md bg-white p-4">
         <h2 className="mb-2 flex items-baseline justify-between font-bold">
           参加者
-          <span className="text-sm font-normal text-slate-500">
+          <span className="text-sm font-normal text-sub">
             {view.participants.length} / {MAX_PARTICIPANTS}人
           </span>
         </h2>
@@ -27,20 +24,20 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
           {view.participants.map((p) => (
             <li key={p.id} className="flex items-center gap-2">
               <span
-                className={`size-2.5 shrink-0 rounded-full ${p.connected ? "bg-emerald-500" : "bg-slate-300"}`}
+                className={`size-2.5 shrink-0 rounded-full ${p.connected ? "bg-ok" : "bg-line"}`}
                 title={p.connected ? "接続中" : "未接続"}
               />
               <span className="truncate">{p.name}</span>
-              {p.id === view.meId && <span className="text-xs text-slate-500">（あなた）</span>}
-              {p.isHost && <span className="rounded bg-amber-100 px-1.5 text-xs text-amber-800">ホスト</span>}
+              {p.id === view.meId && <span className="text-xs text-sub">（あなた）</span>}
+              {p.isHost && <span className="rounded-sm bg-ink px-1.5 text-xs font-bold text-volt">ホスト</span>}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rounded-xl bg-white p-4 text-sm shadow-sm">
+      <section className="rounded-md bg-white p-4 text-sm">
         <h2 className="mb-2 font-bold">ルール</h2>
-        <ul className="list-disc space-y-1 pl-5 text-slate-700">
+        <ul className="list-disc space-y-1 pl-5 text-ink">
           <li>全11ラウンド。毎ラウンド、全員が同時に伏せて1人ずつ指名します</li>
           <li>同じ選手を指名したら抽選。負けた人はそのラウンドで指名し直します</li>
           <li>
@@ -54,10 +51,10 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
           <Button onClick={onStart} disabled={!canStart}>
             ドラフトを開始
           </Button>
-          {!canStart && <p className="text-center text-sm text-slate-500">あと1人以上の参加を待っています</p>}
+          {!canStart && <p className="text-center text-sm text-sub">あと1人以上の参加を待っています</p>}
         </div>
       ) : (
-        <p className="text-center text-slate-600">ホストが開始するのを待っています…</p>
+        <p className="text-center text-sub">ホストが開始するのを待っています…</p>
       )}
 
       <Credits />
@@ -78,11 +75,11 @@ function ShareUrl() {
     }
   };
   return (
-    <section className="flex flex-col gap-2 rounded-xl bg-white p-4 shadow-sm">
+    <section className="flex flex-col gap-2 rounded-md bg-white p-4">
       <h2 className="text-sm font-bold">この URL を友達に送って参加してもらおう</h2>
       <div className="flex gap-2">
-        <input readOnly value={url} className="min-w-0 flex-1 rounded-lg bg-slate-100 px-3 text-sm" onFocus={(e) => e.target.select()} />
-        <button onClick={copy} className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold">
+        <input readOnly value={url} className="min-w-0 flex-1 rounded-lg bg-paper px-3 text-sm" onFocus={(e) => e.target.select()} />
+        <button onClick={copy} className="shrink-0 rounded-lg border border-line px-3 py-2 text-sm font-bold">
           {copied ? "コピーしました" : "コピー"}
         </button>
       </div>

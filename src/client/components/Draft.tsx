@@ -33,18 +33,23 @@ export function Draft({
   const isRepick = view.phase === "picking" && view.pickerIds.length < view.participants.length;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 px-4 pt-4 pb-32">
-      <header className="flex items-baseline justify-between">
-        <h1 className="text-xl font-bold">
-          ラウンド {view.round}
-          <span className="text-sm font-normal text-slate-500"> / {ROUNDS}</span>
-        </h1>
-        {isRepick && <span className="rounded bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-800">再指名</span>}
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 px-4 pb-32">
+      {/* 濃紺の帯：ラウンドを大きく出し、その下に全員の状況を並べる */}
+      <header className="-mx-4 bg-ink text-white">
+        <div className="flex items-end justify-between px-4 pt-4 pb-3">
+          <h1>
+            <span className="block text-xs font-bold tracking-widest text-volt">ラウンド</span>
+            <span className="font-num text-5xl leading-none font-extrabold">
+              {String(view.round).padStart(2, "0")}
+            </span>
+            <span className="font-num text-2xl font-semibold text-ink-sub"> / {ROUNDS}</span>
+          </h1>
+          {isRepick && <span className="rounded-sm bg-volt px-2 py-0.5 text-sm font-black text-ink">再指名</span>}
+        </div>
+        <ParticipantStatus view={view} players={players} host={host} />
       </header>
 
-      <ParticipantStatus view={view} players={players} host={host} />
-
-      <div className="grid grid-cols-2 rounded-lg bg-slate-200 p-1 text-sm font-bold">
+      <div className="grid grid-cols-2 rounded-full bg-line p-1 text-sm font-bold">
         {(
           [
             ["pick", "指名する"],
@@ -56,7 +61,7 @@ export function Draft({
             type="button"
             onClick={() => setTab(id)}
             aria-pressed={tab === id}
-            className="rounded-md py-1.5 text-slate-600 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-sm"
+            className="rounded-full py-1.5 text-sub aria-pressed:bg-ink aria-pressed:text-white"
           >
             {label}
           </button>
@@ -64,7 +69,7 @@ export function Draft({
       </div>
 
       {!players ? (
-        <p className="py-8 text-center text-slate-500">選手データを読み込んでいます…</p>
+        <p className="py-8 text-center text-sub">選手データを読み込んでいます…</p>
       ) : tab === "pick" ? (
         me?.formation && (
           <PickPanel view={view} players={players} onPick={onPick} onMove={onMove} onFormation={onFormation} />
@@ -85,29 +90,34 @@ function ParticipantStatus({ view, players, host }: { view: RoomView; players: P
     {target && (
       <HostActionSheet view={view} players={players} targetId={target} host={host} onClose={() => setTarget(null)} />
     )}
-    <ul className="grid grid-cols-2 gap-1.5">
+    {/* 区切り線だけで並べる。自分の欄だけ黄緑にする */}
+    <ul className="grid grid-cols-2 gap-px border-t border-ink-line bg-ink-line">
       {view.participants.map((p) => {
         const picking = view.phase === "picking" && view.pickerIds.includes(p.id);
+        const isMe = p.id === view.meId;
         return (
-          <li key={p.id} className="flex items-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-sm shadow-sm">
+          <li
+            key={p.id}
+            className={`flex items-center gap-1.5 px-3 py-2 text-sm ${isMe ? "bg-volt text-ink" : "bg-ink text-white"}`}
+          >
             <span
-              className={`size-2 shrink-0 rounded-full ${p.connected ? "bg-emerald-500" : "bg-slate-300"}`}
+              className={`size-2 shrink-0 rounded-full ${p.connected ? "bg-ok" : isMe ? "bg-ink/30" : "bg-ink-line"}`}
               title={p.connected ? "接続中" : "未接続"}
             />
-            <span className="min-w-0 flex-1 truncate">
+            <span className="min-w-0 flex-1 truncate font-bold">
               {p.name}
-              {p.id === view.meId && <span className="text-xs text-slate-500">（自分）</span>}
+              {isMe && <span className="text-xs font-normal">（自分）</span>}
             </span>
             <span
-              className={`shrink-0 text-xs font-bold ${!picking ? "text-slate-400" : p.confirmed ? "text-emerald-700" : "text-amber-700"}`}
+              className={`shrink-0 text-xs font-bold ${isMe ? "" : !picking ? "text-ink-sub" : p.confirmed ? "text-volt" : "text-white"}`}
             >
               {!picking ? "待機" : p.confirmed ? "確定" : "考え中"}
             </span>
-            {isHost && p.id !== view.meId && (
+            {isHost && !isMe && (
               <button
                 onClick={() => setTarget(p.id)}
                 aria-label={`${p.name}さんへの操作`}
-                className="-my-1 -mr-1 shrink-0 rounded px-1.5 text-lg leading-none text-slate-500 hover:bg-slate-100"
+                className="-my-1 -mr-1 shrink-0 rounded-sm px-1.5 text-lg leading-none text-ink-sub hover:bg-ink-2"
               >
                 ⋯
               </button>
@@ -154,7 +164,7 @@ function PickPanel({
         players={players}
         mover={mover}
       />
-      {mover && <p className="-mt-1 text-center text-xs text-slate-500">{mover.hint}</p>}
+      {mover && <p className="-mt-1 text-center text-xs text-sub">{mover.hint}</p>}
       {view.settings.clubLimit !== null && !ctx.limitApplies && (
         <p className="rounded-lg bg-sky-50 p-2 text-xs text-sky-900">
           空き枠に置ける選手の中に、チーム上限を満たす選手が残っていません。今回はチーム上限を無視して指名できます。
@@ -169,10 +179,10 @@ function PickPanel({
       />
 
       {/* 画面下に固定する指名バー */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-md flex-col gap-2 px-4 py-3">
           {!myTurn ? (
-            <p className="py-2 text-center text-sm text-slate-600">
+            <p className="py-2 text-center text-sm text-sub">
               {view.phase === "picking" ? "抽選に負けた人が指名し直しています…" : "公開を待っています…"}
             </p>
           ) : confirmed ? (
@@ -181,15 +191,15 @@ function PickPanel({
               <p className="min-w-0 flex-1 text-sm">
                 <span className="font-bold">{confirmed.nameJa}</span> で確定しました
                 <br />
-                <span className="text-slate-500">全員の確定を待っています…</span>
+                <span className="text-sub">全員の確定を待っています…</span>
               </p>
             </div>
           ) : (
             <>
-              <p className="truncate text-sm text-slate-600">
+              <p className="truncate text-sm text-sub">
                 {selectable ? (
                   <>
-                    <span className="font-bold text-slate-900">{selectable.nameJa}</span>（{selectable.position}・
+                    <span className="font-bold text-ink">{selectable.nameJa}</span>（{selectable.position}・
                     {players.club(selectable.clubId)?.nameJa}）
                   </>
                 ) : (
@@ -226,22 +236,22 @@ function FormationChanger({
   const locked = view.phase !== "picking" || view.myPick !== null;
 
   return (
-    <section className="rounded-xl bg-white px-3 py-2 shadow-sm">
+    <section className="rounded-md bg-white px-3 py-2">
       <div className="flex items-center gap-2">
-        <span className="text-sm text-slate-600">フォーメーション</span>
+        <span className="text-sm text-sub">フォーメーション</span>
         <span className="font-bold">{current}</span>
         <button
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           disabled={locked}
-          className="ml-auto rounded-md px-2 py-1 text-sm text-emerald-700 ring-1 ring-emerald-600 disabled:text-slate-400 disabled:ring-slate-300"
+          className="ml-auto rounded-md px-2 py-1 text-sm text-ink ring-1 ring-ink disabled:text-mute disabled:ring-line"
         >
           {open && !locked ? "閉じる" : "変更"}
         </button>
       </div>
       {locked && view.myPick !== null && (
-        <p className="mt-1 text-xs text-slate-500">指名を確定したので、公開が終わるまで変更できません</p>
+        <p className="mt-1 text-xs text-sub">指名を確定したので、公開が終わるまで変更できません</p>
       )}
       {open && !locked && (
         <>
@@ -259,7 +269,7 @@ function FormationChanger({
                     setOpen(false);
                   }}
                   title={fits ? undefined : "獲得した選手が収まりません"}
-                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-[11px] font-bold disabled:opacity-35 ${id === current ? "border-emerald-600" : "border-transparent bg-slate-50"}`}
+                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-[11px] font-bold disabled:opacity-35 ${id === current ? "border-ink" : "border-transparent bg-paper"}`}
                 >
                   <MiniPitch formation={id} />
                   {id}
@@ -267,7 +277,7 @@ function FormationChanger({
               );
             })}
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <p className="mt-1.5 text-xs text-sub">
             獲得済みの選手は、新しいフォーメーションの枠に自動で置き直されます（経験ポジションの枠に移ることもあります）
           </p>
         </>
@@ -283,7 +293,7 @@ function TeamsPanel({ view, players }: { view: RoomView; players: Players }) {
         <section key={p.id} className="flex flex-col gap-1">
           <h2 className="truncate text-sm font-bold">
             {p.name}
-            <span className="ml-1 font-normal text-slate-500">{p.formation}</span>
+            <span className="ml-1 font-normal text-sub">{p.formation}</span>
           </h2>
           {p.formation && (
             <Pitch

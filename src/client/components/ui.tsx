@@ -7,9 +7,39 @@ export function Page({ children }: { children: ReactNode }) {
   return <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 py-8">{children}</main>;
 }
 
+/**
+ * 画面の上の濃紺の帯。Page の中の最初に置き、左右いっぱいまで広げる。
+ * eyebrow は帯の上の小さな文字（ブランド名など）、aside は右上に出すもの
+ */
+export function Masthead({
+  title,
+  eyebrow = "イレブン会議",
+  aside,
+  children,
+}: {
+  title: ReactNode;
+  eyebrow?: string | null;
+  aside?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="-mx-4 -mt-8 bg-ink px-4 pt-6 pb-5 text-white">
+      {(eyebrow || aside) && (
+        <div className="mb-1 flex items-baseline justify-between gap-2">
+          {eyebrow && <p className="text-sm font-bold text-volt">{eyebrow}</p>}
+          {aside && <div className="ml-auto text-sm text-ink-sub">{aside}</div>}
+        </div>
+      )}
+      <h1 className="text-2xl font-black tracking-wide">{title}</h1>
+      {children && <div className="mt-2 text-sm text-ink-sub">{children}</div>}
+    </header>
+  );
+}
+
+// 主なボタンは黄緑の地に濃紺の文字。押せないときは灰色にする
 const BUTTON_VARIANTS = {
-  primary: "bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 disabled:bg-slate-300 disabled:shadow-none",
-  secondary: "bg-white text-emerald-700 ring-1 ring-emerald-600 hover:bg-emerald-50 disabled:text-slate-400 disabled:ring-slate-300",
+  primary: "bg-volt text-ink hover:bg-ink hover:text-volt disabled:bg-line disabled:text-mute",
+  secondary: "bg-white text-ink ring-1 ring-ink hover:bg-paper disabled:text-mute disabled:ring-line",
 };
 
 export function Button({
@@ -19,7 +49,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof BUTTON_VARIANTS }) {
   return (
     <button
-      className={`rounded-lg px-4 py-3 font-bold transition disabled:cursor-not-allowed ${BUTTON_VARIANTS[variant]} ${className}`}
+      className={`rounded-full px-5 py-3 font-black transition disabled:cursor-not-allowed ${BUTTON_VARIANTS[variant]} ${className}`}
       {...props}
     />
   );
@@ -120,10 +150,10 @@ export function ConfirmDialog({
         <h2 id={titleId} className="font-bold">
           {title}
         </h2>
-        <div className="text-sm text-slate-600">{children}</div>
+        <div className="text-sm text-sub">{children}</div>
         <button
           onClick={onConfirm}
-          className="rounded-lg bg-rose-600 px-4 py-3 font-bold text-white hover:bg-rose-700"
+          className="rounded-full bg-rose-600 px-5 py-3 font-black text-white hover:bg-rose-700"
         >
           {confirmLabel}
         </button>
@@ -137,7 +167,7 @@ export function ConfirmDialog({
 
 /** 画面の下から出るシート型のダイアログの見た目 */
 export const SHEET_CLASS =
-  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-2xl bg-white p-4 pb-6 text-slate-900 shadow-xl backdrop:bg-slate-900/40";
+  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-xl bg-white p-4 pb-6 text-ink shadow-xl backdrop:bg-ink/60";
 
 export function ErrorText({ error }: { error: string | null }) {
   if (!error) return null;
@@ -157,7 +187,9 @@ export const CLUB_LIMIT_OPTIONS = CLUB_LIMITS.map((value) => ({ value, label: cl
 /** データの出典（Wikipedia は CC BY-SA 4.0、ロゴは TheSportsDB の規約による。SPEC §6.3） */
 export function Credits() {
   return (
-    <footer className="mt-auto pt-6 text-center text-xs text-slate-400">
+    <footer className="mt-auto flex flex-col gap-1 pt-6 text-center text-xs text-mute">
+      <p>非公式のファンアプリです。プレミアリーグおよび各クラブとは関係ありません。</p>
+      <p>
       選手データ：
       <a className="underline" href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
         Wikipedia
@@ -175,6 +207,7 @@ export function Credits() {
       <a className="underline" href="https://www.thesportsdb.com/" target="_blank" rel="noreferrer">
         TheSportsDB
       </a>
+      </p>
     </footer>
   );
 }

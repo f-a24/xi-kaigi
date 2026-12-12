@@ -38,7 +38,7 @@ export function Pitch({
 
   return (
     <div
-      className={`relative flex flex-col justify-around overflow-hidden rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 ${small ? "gap-1 px-1 py-2" : "gap-2 px-2 py-3"}`}
+      className={`relative flex flex-col justify-around overflow-hidden rounded-md bg-turf ${small ? "gap-1 px-1 py-2" : "gap-2 px-2 py-3"}`}
     >
       {/* センターライン・センターサークル・ペナルティエリア */}
       <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-white/25" />

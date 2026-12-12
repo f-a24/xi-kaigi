@@ -44,17 +44,17 @@ export function ShareImageSheet({ team, players, onClose }: { team: Team; player
     <Dialog
       onClose={onClose}
       labelledBy={titleId}
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-4 text-slate-900 shadow-xl backdrop:bg-slate-900/80"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-md bg-white p-4 text-ink shadow-xl backdrop:bg-ink/85"
     >
       <div className="flex flex-col gap-3">
         <h2 id={titleId} className="font-bold">
           画像で保存・シェア
         </h2>
-        <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+        <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg bg-paper">
           {image ? (
             <img src={image.url} alt={`${team.name} のベスト11`} className="h-full w-full object-contain" />
           ) : (
-            <span className="text-sm text-slate-500">{failed ? "画像を作れませんでした" : "画像を作っています…"}</span>
+            <span className="text-sm text-sub">{failed ? "画像を作れませんでした" : "画像を作っています…"}</span>
           )}
         </div>
         {shareable && (
@@ -65,9 +65,9 @@ export function ShareImageSheet({ team, players, onClose }: { team: Team; player
         <Button variant={shareable ? "secondary" : "primary"} onClick={() => image && downloadBlob(image.blob, FILENAME)} disabled={!image}>
           画像を保存
         </Button>
-        <p className="text-center text-xs text-slate-500">保存できないときは、画像を長押しして保存してください</p>
+        <p className="text-center text-xs text-sub">保存できないときは、画像を長押しして保存してください</p>
         <form method="dialog" className="flex flex-col">
-          <button className="py-1 text-sm text-slate-500">閉じる</button>
+          <button className="py-1 text-sm text-sub">閉じる</button>
         </form>
       </div>
     </Dialog>

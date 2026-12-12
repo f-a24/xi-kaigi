@@ -6,7 +6,7 @@ import type { Players } from "../hooks/usePlayers";
 import { useSlotMover } from "../hooks/useSlotMover";
 import { ShareImageSheet } from "./ShareImageSheet";
 import { Pitch } from "./Pitch";
-import { Button, Credits } from "./ui";
+import { Button, Credits, Masthead } from "./ui";
 
 export function Results({
   view,
@@ -24,14 +24,11 @@ export function Results({
   const me = view.participants.find((p) => p.id === view.meId);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 py-6">
-      <header>
-        <p className="text-sm text-slate-500">イレブン会議</p>
-        <h1 className="text-2xl font-bold">ドラフト結果</h1>
-      </header>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 py-8">
+      <Masthead title="ドラフト結果" />
 
       {!players ? (
-        <p className="py-8 text-center text-slate-500">選手データを読み込んでいます…</p>
+        <p className="py-8 text-center text-sub">選手データを読み込んでいます…</p>
       ) : (
         ordered.map((p) => {
           const acquisitions = view.acquisitions.filter((a) => a.participantId === p.id);
@@ -39,8 +36,8 @@ export function Results({
             <section key={p.id} className="flex flex-col gap-2">
               <h2 className="flex items-baseline gap-2 font-bold">
                 <span className="truncate text-lg">{p.name}</span>
-                {p.id === view.meId && <span className="text-xs font-normal text-slate-500">（あなた）</span>}
-                <span className="ml-auto text-sm font-normal text-slate-500">{p.formation}</span>
+                {p.id === view.meId && <span className="text-xs font-normal text-sub">（あなた）</span>}
+                <span className="ml-auto text-sm font-normal text-sub">{p.formation}</span>
               </h2>
               {p.formation && (
                 <Pitch
@@ -51,7 +48,7 @@ export function Results({
                 />
               )}
               {p.id === view.meId && mover && (
-                <p className="-mt-1 text-center text-xs text-slate-500">
+                <p className="-mt-1 text-center text-xs text-sub">
                   {mover.hint}（画像にもこの並びで入ります）
                 </p>
               )}
@@ -60,8 +57,8 @@ export function Results({
                   自分の11人を画像にする
                 </Button>
               )}
-              <details className="rounded-lg bg-white px-3 py-2 text-sm shadow-sm">
-                <summary className="cursor-pointer text-slate-600">ラウンドごとの獲得</summary>
+              <details className="rounded-lg bg-white px-3 py-2 text-sm">
+                <summary className="cursor-pointer text-sub">ラウンドごとの獲得</summary>
                 <ol className="mt-2 flex flex-col gap-1">
                   {[...acquisitions]
                     .sort((a, b) => a.round - b.round)
@@ -69,12 +66,12 @@ export function Results({
                       const player = players.player(a.playerId);
                       return (
                         <li key={a.playerId} className="flex gap-2">
-                          <span className="w-8 shrink-0 text-slate-400">R{a.round}</span>
-                          <span className="w-7 shrink-0 text-xs leading-5 font-bold text-slate-500">
+                          <span className="w-8 shrink-0 text-mute">R{a.round}</span>
+                          <span className="w-7 shrink-0 text-xs leading-5 font-bold text-sub">
                             {player?.position}
                           </span>
                           <span className="truncate">{player?.nameJa ?? a.playerId}</span>
-                          <span className="ml-auto shrink-0 text-xs leading-5 text-slate-400">
+                          <span className="ml-auto shrink-0 text-xs leading-5 text-mute">
                             {player && players.club(player.clubId)?.nameJa}
                           </span>
                         </li>
@@ -87,7 +84,7 @@ export function Results({
         })
       )}
 
-      <Link to="/" className="text-center text-emerald-700 underline">
+      <Link to="/" className="text-center text-ink underline">
         新しいルームを作る
       </Link>
       <Credits />

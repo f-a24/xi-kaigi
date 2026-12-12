@@ -5,7 +5,7 @@ import type { MembershipResponse, RoomSummary } from "../../shared/room";
 import { api } from "../lib/api";
 import { loadLastName, saveLastName, saveMembership } from "../lib/storage";
 import { NameField } from "./NameField";
-import { Button, clubLimitLabel, Credits, ErrorText, Page } from "./ui";
+import { Button, clubLimitLabel, Credits, ErrorText, Masthead, Page } from "./ui";
 
 // S2：参加（F2）。参加できないときは S8 のエラーを出す
 export function JoinView({ roomId, onJoined }: { roomId: string; onJoined: (m: MembershipResponse) => void }) {
@@ -45,14 +45,11 @@ export function JoinView({ roomId, onJoined }: { roomId: string; onJoined: (m: M
 
   return (
     <Page>
-      <header>
-        <p className="text-sm text-slate-500">イレブン会議</p>
-        <h1 className="text-2xl font-bold">{summary.hostName} さんのルームに参加</h1>
-      </header>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl bg-white p-4 text-sm shadow-sm">
-        <dt className="text-slate-500">参加者</dt>
+      <Masthead title={`${summary.hostName} さんのルームに参加`} />
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md bg-white p-4 text-sm">
+        <dt className="text-sub">参加者</dt>
         <dd>{summary.participantNames.join("、")}</dd>
-        <dt className="text-slate-500">チーム上限</dt>
+        <dt className="text-sub">チーム上限</dt>
         <dd>{clubLimitLabel(summary.settings.clubLimit)}</dd>
       </dl>
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -71,9 +68,9 @@ export function JoinView({ roomId, onJoined }: { roomId: string; onJoined: (m: M
 export function RoomError({ error }: { error: string }) {
   return (
     <Page>
-      <h1 className="text-xl font-bold">ルームに入れません</h1>
+      <Masthead title="ルームに入れません" />
       <ErrorText error={error} />
-      <Link to="/" className="text-emerald-700 underline">
+      <Link to="/" className="text-ink underline">
         トップへ戻る（新しくルームを作る）
       </Link>
     </Page>
