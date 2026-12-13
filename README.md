@@ -1,7 +1,15 @@
 # イレブン会議（xi-kaigi）
 
+![イレブン会議：プレミアリーグの選手でベスト11をドラフトしよう](public/og-image.png)
+
 友達どうし（2〜4人）でプレミアリーグの選手をドラフトして、自分のベスト11を作る Web アプリです。
 指名はみんな同時に伏せて行い、同じ選手を指名したらルーレットで抽選します。
+
+<p>
+  <img src="docs/images/draft.jpg" width="260" alt="ドラフト画面：自分のピッチと、指名する選手の一覧">
+  <img src="docs/images/lottery.jpg" width="260" alt="抽選：同じ選手を指名した2人のルーレット">
+  <img src="docs/images/results.jpg" width="260" alt="ドラフト結果：全員の11人をピッチで見比べる">
+</p>
 
 - 仕様：[docs/SPEC.md](docs/SPEC.md)
 - 技術スタック：Cloudflare Workers（Hono）／Durable Objects（WebSocket Hibernation・SQLite）／D1／React + Vite + Tailwind CSS
