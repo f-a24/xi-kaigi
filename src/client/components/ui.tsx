@@ -23,7 +23,7 @@ export function Masthead({
   children?: ReactNode;
 }) {
   return (
-    <header className="-mx-4 -mt-8 bg-ink px-4 pt-6 pb-5 text-white">
+    <header className="-mx-4 -mt-8 border-b border-ink-line bg-ink px-4 pt-6 pb-5 text-white">
       {(eyebrow || aside) && (
         <div className="mb-1 flex items-baseline justify-between gap-2">
           {eyebrow && <p className="text-sm font-bold text-volt">{eyebrow}</p>}
@@ -38,8 +38,8 @@ export function Masthead({
 
 // 主なボタンは黄緑の地に濃紺の文字。押せないときは灰色にする
 const BUTTON_VARIANTS = {
-  primary: "bg-volt text-ink hover:bg-ink hover:text-volt disabled:bg-line disabled:text-mute",
-  secondary: "bg-white text-ink ring-1 ring-ink hover:bg-paper disabled:text-mute disabled:ring-line",
+  primary: "bg-volt text-ink hover:bg-volt/85 disabled:bg-ink-line disabled:text-ink-mute",
+  secondary: "bg-transparent text-white ring-1 ring-white/50 hover:bg-ink-3 disabled:text-ink-mute disabled:ring-ink-line",
 };
 
 export function Button({
@@ -150,7 +150,7 @@ export function ConfirmDialog({
         <h2 id={titleId} className="font-bold">
           {title}
         </h2>
-        <div className="text-sm text-sub">{children}</div>
+        <div className="text-sm text-ink-sub">{children}</div>
         <button
           onClick={onConfirm}
           className="rounded-full bg-rose-600 px-5 py-3 font-black text-white hover:bg-rose-700"
@@ -167,12 +167,12 @@ export function ConfirmDialog({
 
 /** 画面の下から出るシート型のダイアログの見た目 */
 export const SHEET_CLASS =
-  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-xl bg-white p-4 pb-6 text-ink shadow-xl backdrop:bg-ink/60";
+  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-xl bg-ink-2 p-4 pb-6 text-white shadow-xl backdrop:bg-ink/60";
 
 export function ErrorText({ error }: { error: string | null }) {
   if (!error) return null;
   return (
-    <p role="alert" className="text-sm text-red-600">
+    <p role="alert" className="text-sm text-rose-300">
       {error === "network" ? "通信に失敗しました。電波の状態を確認してください" : errorMessage(error)}
     </p>
   );
@@ -187,7 +187,7 @@ export const CLUB_LIMIT_OPTIONS = CLUB_LIMITS.map((value) => ({ value, label: cl
 /** データの出典（Wikipedia は CC BY-SA 4.0、ロゴは TheSportsDB の規約による。SPEC §6.3） */
 export function Credits() {
   return (
-    <footer className="mt-auto flex flex-col gap-1 pt-6 text-center text-xs text-mute">
+    <footer className="mt-auto flex flex-col gap-1 pt-6 text-center text-xs text-ink-mute">
       <p>非公式のファンアプリです。プレミアリーグおよび各クラブとは関係ありません。</p>
       <p>
       選手データ：

@@ -4,9 +4,9 @@ import { NAME_MAX_LENGTH } from "../../game";
 export function NameField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-sm font-bold text-ink">あなたの名前</span>
+      <span className="text-sm font-bold text-white">あなたの名前</span>
       <input
-        className="rounded-lg border border-line px-3 py-3 text-base focus:border-ink focus:outline-none"
+        className="rounded-lg border border-ink-line bg-ink px-3 py-3 text-base focus:border-volt focus:outline-none"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         maxLength={NAME_MAX_LENGTH}

@@ -6,7 +6,7 @@ export function NotFoundPage() {
   return (
     <Page>
       <Masthead title="ページが見つかりません" />
-      <Link to="/" className="text-ink underline">
+      <Link to="/" className="text-white underline">
         トップへ戻る（新しくルームを作る）
       </Link>
     </Page>

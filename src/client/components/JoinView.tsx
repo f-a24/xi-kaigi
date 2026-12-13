@@ -46,10 +46,10 @@ export function JoinView({ roomId, onJoined }: { roomId: string; onJoined: (m: M
   return (
     <Page>
       <Masthead title={`${summary.hostName} さんのルームに参加`} />
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md bg-white p-4 text-sm">
-        <dt className="text-sub">参加者</dt>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md bg-ink-2 p-4 text-sm">
+        <dt className="text-ink-sub">参加者</dt>
         <dd>{summary.participantNames.join("、")}</dd>
-        <dt className="text-sub">チーム上限</dt>
+        <dt className="text-ink-sub">チーム上限</dt>
         <dd>{clubLimitLabel(summary.settings.clubLimit)}</dd>
       </dl>
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -70,7 +70,7 @@ export function RoomError({ error }: { error: string }) {
     <Page>
       <Masthead title="ルームに入れません" />
       <ErrorText error={error} />
-      <Link to="/" className="text-ink underline">
+      <Link to="/" className="text-white underline">
         トップへ戻る（新しくルームを作る）
       </Link>
     </Page>

@@ -34,16 +34,16 @@ export function TopPage() {
         </p>
       </Masthead>
 
-      <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-md bg-white p-4">
+      <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-md bg-ink-2 p-4">
         <h2 className="font-bold">ルームを作る</h2>
         <NameField value={name} onChange={setName} />
         <fieldset className="flex flex-col gap-1">
-          <legend className="text-sm font-bold text-ink">チーム上限（1クラブから獲得できる人数）</legend>
+          <legend className="text-sm font-bold text-white">チーム上限（1クラブから獲得できる人数）</legend>
           <div className="mt-1 grid grid-cols-4 gap-2">
             {CLUB_LIMIT_OPTIONS.map((option) => (
               <label
                 key={String(option.value)}
-                className="cursor-pointer rounded-md border border-line bg-white py-2 text-center text-sm has-checked:border-ink has-checked:bg-ink has-checked:text-volt has-checked:font-bold"
+                className="cursor-pointer rounded-md border border-ink-line bg-ink-2 py-2 text-center text-sm has-checked:border-volt has-checked:bg-volt has-checked:text-ink has-checked:font-bold"
               >
                 <input
                   type="radio"
@@ -63,7 +63,7 @@ export function TopPage() {
         <Button type="submit" disabled={submitting || normalizeName(name) === null}>
           {submitting ? "作成中…" : "ルームを作成"}
         </Button>
-        <p className="text-xs text-sub">作成したら、ルームの URL を友達に送って参加してもらいます（最大4人）。</p>
+        <p className="text-xs text-ink-sub">作成したら、ルームの URL を友達に送って参加してもらいます（最大4人）。</p>
       </form>
 
       <Credits />

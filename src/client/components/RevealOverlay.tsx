@@ -70,14 +70,14 @@ function RevealCards({ view, players }: { view: RoomView; players: Players | nul
         const conflict = conflicted.has(pick.playerId);
         return (
           <li key={pick.participantId} className="flex flex-col gap-1">
-            <span className="truncate text-center text-sm text-mute">{name}</span>
+            <span className="truncate text-center text-sm text-ink-mute">{name}</span>
             <div
-              className={`flex animate-flip-in flex-col items-center gap-1 rounded-md bg-white p-3 text-ink shadow-lg ${elapsed >= verdictAt ? (conflict ? "ring-4 ring-rose-500" : "ring-4 ring-volt") : ""}`}
+              className={`flex animate-flip-in flex-col items-center gap-1 rounded-md bg-ink-2 p-3 text-white shadow-lg ${elapsed >= verdictAt ? (conflict ? "ring-4 ring-rose-500" : "ring-4 ring-volt") : ""}`}
               style={{ animationDelay: `${i * FLIP_INTERVAL_MS}ms` }}
             >
               <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={36} />
               <span className="line-clamp-2 text-center font-bold leading-tight">{player?.nameJa ?? "…"}</span>
-              <span className="text-xs text-sub">{player?.position}</span>
+              <span className="text-xs text-ink-sub">{player?.position}</span>
             </div>
             {elapsed >= verdictAt && (
               <span
@@ -101,7 +101,7 @@ function Lotteries({ view, players }: { view: RoomView; players: Players | null 
   return (
     <>
       {lotteries.length > 1 && (
-        <p className="text-center text-sm text-mute">
+        <p className="text-center text-sm text-ink-mute">
           {index + 1} / {lotteries.length}
         </p>
       )}
@@ -147,10 +147,10 @@ function Roulette({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-col items-center gap-1 rounded-md bg-white px-6 py-3 text-ink shadow-lg">
+      <div className="flex flex-col items-center gap-1 rounded-md bg-ink-2 px-6 py-3 text-white shadow-lg">
         <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={40} />
         <span className="font-bold">{player?.nameJa ?? "…"}</span>
-        <span className="text-xs text-sub">を獲得するのは…</span>
+        <span className="text-xs text-ink-sub">を獲得するのは…</span>
       </div>
       <ul className="flex w-full flex-col gap-2">
         {lottery.candidateIds.map((id, i) => {

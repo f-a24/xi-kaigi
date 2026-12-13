@@ -13,10 +13,10 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
 
       <ShareUrl />
 
-      <section className="rounded-md bg-white p-4">
+      <section className="rounded-md bg-ink-2 p-4">
         <h2 className="mb-2 flex items-baseline justify-between font-bold">
           参加者
-          <span className="text-sm font-normal text-sub">
+          <span className="text-sm font-normal text-ink-sub">
             {view.participants.length} / {MAX_PARTICIPANTS}人
           </span>
         </h2>
@@ -24,20 +24,20 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
           {view.participants.map((p) => (
             <li key={p.id} className="flex items-center gap-2">
               <span
-                className={`size-2.5 shrink-0 rounded-full ${p.connected ? "bg-ok" : "bg-line"}`}
+                className={`size-2.5 shrink-0 rounded-full ${p.connected ? "bg-ok" : "bg-ink-line"}`}
                 title={p.connected ? "接続中" : "未接続"}
               />
               <span className="truncate">{p.name}</span>
-              {p.id === view.meId && <span className="text-xs text-sub">（あなた）</span>}
+              {p.id === view.meId && <span className="text-xs text-ink-sub">（あなた）</span>}
               {p.isHost && <span className="rounded-sm bg-ink px-1.5 text-xs font-bold text-volt">ホスト</span>}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rounded-md bg-white p-4 text-sm">
+      <section className="rounded-md bg-ink-2 p-4 text-sm">
         <h2 className="mb-2 font-bold">ルール</h2>
-        <ul className="list-disc space-y-1 pl-5 text-ink">
+        <ul className="list-disc space-y-1 pl-5 text-white">
           <li>全11ラウンド。毎ラウンド、全員が同時に伏せて1人ずつ指名します</li>
           <li>同じ選手を指名したら抽選。負けた人はそのラウンドで指名し直します</li>
           <li>
@@ -51,10 +51,10 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
           <Button onClick={onStart} disabled={!canStart}>
             ドラフトを開始
           </Button>
-          {!canStart && <p className="text-center text-sm text-sub">あと1人以上の参加を待っています</p>}
+          {!canStart && <p className="text-center text-sm text-ink-sub">あと1人以上の参加を待っています</p>}
         </div>
       ) : (
-        <p className="text-center text-sub">ホストが開始するのを待っています…</p>
+        <p className="text-center text-ink-sub">ホストが開始するのを待っています…</p>
       )}
 
       <Credits />
@@ -75,11 +75,11 @@ function ShareUrl() {
     }
   };
   return (
-    <section className="flex flex-col gap-2 rounded-md bg-white p-4">
+    <section className="flex flex-col gap-2 rounded-md bg-ink-2 p-4">
       <h2 className="text-sm font-bold">この URL を友達に送って参加してもらおう</h2>
       <div className="flex gap-2">
-        <input readOnly value={url} className="min-w-0 flex-1 rounded-lg bg-paper px-3 text-sm" onFocus={(e) => e.target.select()} />
-        <button onClick={copy} className="shrink-0 rounded-lg border border-line px-3 py-2 text-sm font-bold">
+        <input readOnly value={url} className="min-w-0 flex-1 rounded-lg bg-ink-3 px-3 text-sm" onFocus={(e) => e.target.select()} />
+        <button onClick={copy} className="shrink-0 rounded-lg border border-ink-line px-3 py-2 text-sm font-bold">
           {copied ? "コピーしました" : "コピー"}
         </button>
       </div>

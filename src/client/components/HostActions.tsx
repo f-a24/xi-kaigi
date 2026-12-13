@@ -88,11 +88,11 @@ export function HostActionSheet({
       <form method="dialog" className="flex flex-col gap-2">
         <h2 id={titleId} className="font-bold">
           {target.name}さん
-          <span className={`ml-2 text-xs font-normal ${target.connected ? "text-ink" : "text-sub"}`}>
+          <span className={`ml-2 text-xs font-normal ${target.connected ? "text-white" : "text-ink-sub"}`}>
             {target.connected ? "接続中" : "未接続"}
           </span>
         </h2>
-        <p className="text-xs text-sub">落ちたり放置したりしている参加者に、ホストだけが使える操作です。</p>
+        <p className="text-xs text-ink-sub">落ちたり放置したりしている参加者に、ホストだけが使える操作です。</p>
         {canProxy ? (
           <>
             <Button onClick={() => host.proxyPick(targetId, null)}>ランダムに代理指名</Button>
@@ -102,7 +102,7 @@ export function HostActionSheet({
           </>
         ) : (
           view.phase === "picking" && (
-            <p className="text-sm text-sub">
+            <p className="text-sm text-ink-sub">
               {target.confirmed ? "この人はもう指名を確定しています。" : "この人はいま指名の番ではありません。"}
             </p>
           )
@@ -111,12 +111,12 @@ export function HostActionSheet({
           <button
             type="button"
             onClick={() => setConfirmingKick(true)}
-            className="rounded-lg px-4 py-3 font-bold text-rose-700 ring-1 ring-rose-300 hover:bg-rose-50"
+            className="rounded-lg px-4 py-3 font-bold text-rose-300 ring-1 ring-rose-300 hover:bg-rose-500/15"
           >
             ルームから外す
           </button>
         )}
-        <button className="py-2 text-sm text-sub">閉じる</button>
+        <button className="py-2 text-sm text-ink-sub">閉じる</button>
       </form>
       {confirmingKick && (
         <KickConfirmDialog
@@ -159,7 +159,7 @@ function ProxyPickSheet({
       onClose={onClose}
       closedBy="closerequest"
       labelledBy={titleId}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-paper p-0 text-ink"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-white"
     >
       <div className="mx-auto flex min-h-full max-w-md flex-col gap-3 px-4 pt-4">
         <header className="flex items-center justify-between">
@@ -167,7 +167,7 @@ function ProxyPickSheet({
             {target.name}さんの代理指名
           </h2>
           <form method="dialog">
-            <button className="text-sm text-sub">やめる</button>
+            <button className="text-sm text-ink-sub">やめる</button>
           </form>
         </header>
         <PlayerList
@@ -180,12 +180,12 @@ function ProxyPickSheet({
         {/* 画面下に固定する確定バー。確定すると画面を閉じる */}
         <form
           method="dialog"
-          className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-line bg-white/95 px-4 py-3 backdrop-blur"
+          className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-ink-line bg-ink/95 px-4 py-3 backdrop-blur"
         >
-          <p className="truncate text-sm text-sub">
+          <p className="truncate text-sm text-ink-sub">
             {selectable ? (
               <>
-                <span className="font-bold text-ink">{selectable.nameJa}</span>（{selectable.position}・
+                <span className="font-bold text-white">{selectable.nameJa}</span>（{selectable.position}・
                 {players.club(selectable.clubId)?.nameJa}）
               </>
             ) : (

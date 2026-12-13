@@ -28,7 +28,7 @@ export function Results({
       <Masthead title="ドラフト結果" />
 
       {!players ? (
-        <p className="py-8 text-center text-sub">選手データを読み込んでいます…</p>
+        <p className="py-8 text-center text-ink-sub">選手データを読み込んでいます…</p>
       ) : (
         ordered.map((p) => {
           const acquisitions = view.acquisitions.filter((a) => a.participantId === p.id);
@@ -36,8 +36,8 @@ export function Results({
             <section key={p.id} className="flex flex-col gap-2">
               <h2 className="flex items-baseline gap-2 font-bold">
                 <span className="truncate text-lg">{p.name}</span>
-                {p.id === view.meId && <span className="text-xs font-normal text-sub">（あなた）</span>}
-                <span className="ml-auto text-sm font-normal text-sub">{p.formation}</span>
+                {p.id === view.meId && <span className="text-xs font-normal text-ink-sub">（あなた）</span>}
+                <span className="ml-auto text-sm font-normal text-ink-sub">{p.formation}</span>
               </h2>
               {p.formation && (
                 <Pitch
@@ -48,7 +48,7 @@ export function Results({
                 />
               )}
               {p.id === view.meId && mover && (
-                <p className="-mt-1 text-center text-xs text-sub">
+                <p className="-mt-1 text-center text-xs text-ink-sub">
                   {mover.hint}（画像にもこの並びで入ります）
                 </p>
               )}
@@ -57,8 +57,8 @@ export function Results({
                   自分の11人を画像にする
                 </Button>
               )}
-              <details className="rounded-lg bg-white px-3 py-2 text-sm">
-                <summary className="cursor-pointer text-sub">ラウンドごとの獲得</summary>
+              <details className="rounded-lg bg-ink-2 px-3 py-2 text-sm">
+                <summary className="cursor-pointer text-ink-sub">ラウンドごとの獲得</summary>
                 <ol className="mt-2 flex flex-col gap-1">
                   {[...acquisitions]
                     .sort((a, b) => a.round - b.round)
@@ -66,12 +66,12 @@ export function Results({
                       const player = players.player(a.playerId);
                       return (
                         <li key={a.playerId} className="flex gap-2">
-                          <span className="w-8 shrink-0 text-mute">R{a.round}</span>
-                          <span className="w-7 shrink-0 text-xs leading-5 font-bold text-sub">
+                          <span className="w-8 shrink-0 text-ink-mute">R{a.round}</span>
+                          <span className="w-7 shrink-0 text-xs leading-5 font-bold text-ink-sub">
                             {player?.position}
                           </span>
                           <span className="truncate">{player?.nameJa ?? a.playerId}</span>
-                          <span className="ml-auto shrink-0 text-xs leading-5 text-mute">
+                          <span className="ml-auto shrink-0 text-xs leading-5 text-ink-mute">
                             {player && players.club(player.clubId)?.nameJa}
                           </span>
                         </li>
@@ -84,7 +84,7 @@ export function Results({
         })
       )}
 
-      <Link to="/" className="text-center text-ink underline">
+      <Link to="/" className="text-center text-white underline">
         新しいルームを作る
       </Link>
       <Credits />

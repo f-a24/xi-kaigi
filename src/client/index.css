@@ -3,24 +3,21 @@
 /*
  * アプリの色と書体（デザイントークン）。
  * コンポーネントでは Tailwind の既定パレット（slate・emerald など）を直接使わず、ここで決めた名前を使う。
- * 濃紺の地に白い文字、差し色は黄緑 1 色。状態の色（警告の amber・危険の rose など）だけは既定パレットを使う
+ * 画面全体が濃紺の地に白い文字、差し色は黄緑 1 色。状態の色（警告の amber・危険の rose など）だけは既定パレットを使う
  */
 @theme {
-  /* 濃紺：見出しの帯・文字・主なボタン */
+  /* 濃紺：画面の地。黄緑の面の上の文字にも使う */
   --color-ink: #0f1b33;
-  /* 濃紺の上で一段明るい面と、その上の区切り線 */
+  /* 地より一段明るい面（カード・入力欄・シート）と、もう一段明るい面（押したときや小さなラベル） */
   --color-ink-2: #1a2846;
-  --color-ink-line: #2a3a5c;
-  /* 濃紺の上の、補足の文字 */
-  --color-ink-sub: #9aa7c0;
-  /* 差し色の黄緑。濃紺の上か、濃紺の文字と組み合わせて使う（白地の上の文字には使わない） */
+  --color-ink-3: #24345a;
+  /* 区切り線・枠線 */
+  --color-ink-line: #2f4068;
+  /* 補足の文字と、目立たせない文字 */
+  --color-ink-sub: #a3afc7;
+  --color-ink-mute: #7a87a3;
+  /* 差し色の黄緑。選択中・主なボタンに使い、その上の文字は濃紺にする */
   --color-volt: #e8ff3a;
-  /* 画面の地・白い面の上の区切り線 */
-  --color-paper: #eef0f4;
-  --color-line: #d5dae3;
-  /* 白地の上の、補足の文字と目立たせない文字 */
-  --color-sub: #5b6680;
-  --color-mute: #8a93a8;
   /* 接続中の印 */
   --color-ok: #1fbf6a;
   /* ピッチの芝 */
@@ -64,13 +61,13 @@
 @layer base {
   :root {
     /* チェックボックスなどのブラウザ標準の部品も、アプリの色にそろえる */
-    accent-color: var(--color-ink);
-    color-scheme: light;
+    accent-color: var(--color-volt);
+    color-scheme: dark;
   }
 
   /* 画面全体の背景 */
   body {
-    @apply bg-paper font-sans text-ink;
+    @apply bg-ink font-sans text-white;
   }
 
   /*

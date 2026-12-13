@@ -35,7 +35,7 @@ export function Draft({
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 px-4 pb-32">
       {/* 濃紺の帯：ラウンドを大きく出し、その下に全員の状況を並べる */}
-      <header className="-mx-4 bg-ink text-white">
+      <header className="-mx-4 border-b border-ink-line bg-ink text-white">
         <div className="flex items-end justify-between px-4 pt-4 pb-3">
           <h1>
             <span className="block text-xs font-bold tracking-widest text-volt">ラウンド</span>
@@ -49,7 +49,7 @@ export function Draft({
         <ParticipantStatus view={view} players={players} host={host} />
       </header>
 
-      <div className="grid grid-cols-2 rounded-full bg-line p-1 text-sm font-bold">
+      <div className="grid grid-cols-2 rounded-full bg-ink-line p-1 text-sm font-bold">
         {(
           [
             ["pick", "指名する"],
@@ -61,7 +61,7 @@ export function Draft({
             type="button"
             onClick={() => setTab(id)}
             aria-pressed={tab === id}
-            className="rounded-full py-1.5 text-sub aria-pressed:bg-ink aria-pressed:text-white"
+            className="rounded-full py-1.5 text-ink-sub aria-pressed:bg-volt aria-pressed:text-ink"
           >
             {label}
           </button>
@@ -69,7 +69,7 @@ export function Draft({
       </div>
 
       {!players ? (
-        <p className="py-8 text-center text-sub">選手データを読み込んでいます…</p>
+        <p className="py-8 text-center text-ink-sub">選手データを読み込んでいます…</p>
       ) : tab === "pick" ? (
         me?.formation && (
           <PickPanel view={view} players={players} onPick={onPick} onMove={onMove} onFormation={onFormation} />
@@ -164,9 +164,9 @@ function PickPanel({
         players={players}
         mover={mover}
       />
-      {mover && <p className="-mt-1 text-center text-xs text-sub">{mover.hint}</p>}
+      {mover && <p className="-mt-1 text-center text-xs text-ink-sub">{mover.hint}</p>}
       {view.settings.clubLimit !== null && !ctx.limitApplies && (
-        <p className="rounded-lg bg-sky-50 p-2 text-xs text-sky-900">
+        <p className="rounded-md bg-sky-500/15 p-2 text-xs text-sky-200">
           空き枠に置ける選手の中に、チーム上限を満たす選手が残っていません。今回はチーム上限を無視して指名できます。
         </p>
       )}
@@ -179,10 +179,10 @@ function PickPanel({
       />
 
       {/* 画面下に固定する指名バー */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-ink-line bg-ink/95 backdrop-blur">
         <div className="mx-auto flex max-w-md flex-col gap-2 px-4 py-3">
           {!myTurn ? (
-            <p className="py-2 text-center text-sm text-sub">
+            <p className="py-2 text-center text-sm text-ink-sub">
               {view.phase === "picking" ? "抽選に負けた人が指名し直しています…" : "公開を待っています…"}
             </p>
           ) : confirmed ? (
@@ -191,15 +191,15 @@ function PickPanel({
               <p className="min-w-0 flex-1 text-sm">
                 <span className="font-bold">{confirmed.nameJa}</span> で確定しました
                 <br />
-                <span className="text-sub">全員の確定を待っています…</span>
+                <span className="text-ink-sub">全員の確定を待っています…</span>
               </p>
             </div>
           ) : (
             <>
-              <p className="truncate text-sm text-sub">
+              <p className="truncate text-sm text-ink-sub">
                 {selectable ? (
                   <>
-                    <span className="font-bold text-ink">{selectable.nameJa}</span>（{selectable.position}・
+                    <span className="font-bold text-white">{selectable.nameJa}</span>（{selectable.position}・
                     {players.club(selectable.clubId)?.nameJa}）
                   </>
                 ) : (
@@ -236,22 +236,22 @@ function FormationChanger({
   const locked = view.phase !== "picking" || view.myPick !== null;
 
   return (
-    <section className="rounded-md bg-white px-3 py-2">
+    <section className="rounded-md bg-ink-2 px-3 py-2">
       <div className="flex items-center gap-2">
-        <span className="text-sm text-sub">フォーメーション</span>
+        <span className="text-sm text-ink-sub">フォーメーション</span>
         <span className="font-bold">{current}</span>
         <button
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           disabled={locked}
-          className="ml-auto rounded-md px-2 py-1 text-sm text-ink ring-1 ring-ink disabled:text-mute disabled:ring-line"
+          className="ml-auto rounded-md px-2 py-1 text-sm text-white ring-1 ring-volt disabled:text-ink-mute disabled:ring-ink-line"
         >
           {open && !locked ? "閉じる" : "変更"}
         </button>
       </div>
       {locked && view.myPick !== null && (
-        <p className="mt-1 text-xs text-sub">指名を確定したので、公開が終わるまで変更できません</p>
+        <p className="mt-1 text-xs text-ink-sub">指名を確定したので、公開が終わるまで変更できません</p>
       )}
       {open && !locked && (
         <>
@@ -269,7 +269,7 @@ function FormationChanger({
                     setOpen(false);
                   }}
                   title={fits ? undefined : "獲得した選手が収まりません"}
-                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-[11px] font-bold disabled:opacity-35 ${id === current ? "border-ink" : "border-transparent bg-paper"}`}
+                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-[11px] font-bold disabled:opacity-35 ${id === current ? "border-volt" : "border-transparent bg-ink-3"}`}
                 >
                   <MiniPitch formation={id} />
                   {id}
@@ -277,7 +277,7 @@ function FormationChanger({
               );
             })}
           </div>
-          <p className="mt-1.5 text-xs text-sub">
+          <p className="mt-1.5 text-xs text-ink-sub">
             獲得済みの選手は、新しいフォーメーションの枠に自動で置き直されます（経験ポジションの枠に移ることもあります）
           </p>
         </>
@@ -293,7 +293,7 @@ function TeamsPanel({ view, players }: { view: RoomView; players: Players }) {
         <section key={p.id} className="flex flex-col gap-1">
           <h2 className="truncate text-sm font-bold">
             {p.name}
-            <span className="ml-1 font-normal text-sub">{p.formation}</span>
+            <span className="ml-1 font-normal text-ink-sub">{p.formation}</span>
           </h2>
           {p.formation && (
             <Pitch
