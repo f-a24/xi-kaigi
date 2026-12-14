@@ -180,7 +180,7 @@ function ProxyPickSheet({
         {/* 画面下に固定する確定バー。確定すると画面を閉じる */}
         <form
           method="dialog"
-          className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-ink-line bg-ink/95 px-4 py-3 backdrop-blur"
+          className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-hairline bg-ink/95 px-4 py-3 backdrop-blur"
         >
           <p className="truncate text-sm text-ink-sub">
             {selectable ? (

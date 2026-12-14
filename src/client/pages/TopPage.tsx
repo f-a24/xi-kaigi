@@ -43,7 +43,7 @@ export function TopPage() {
             {CLUB_LIMIT_OPTIONS.map((option) => (
               <label
                 key={String(option.value)}
-                className="cursor-pointer rounded-md border border-ink-line bg-ink-2 py-2 text-center text-sm has-checked:border-volt has-checked:bg-volt has-checked:text-ink has-checked:font-bold"
+                className="cursor-pointer rounded-lg border border-hairline bg-ink-2 py-2 text-center text-sm text-ink-sub transition-colors duration-150 hover:text-white has-checked:border-white/40 has-checked:bg-ink-3 has-checked:font-bold has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white"
               >
                 <input
                   type="radio"

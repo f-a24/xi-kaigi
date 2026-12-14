@@ -56,7 +56,7 @@ export function PlayerList({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="選手名で検索（日本語・英語）"
         aria-label="選手名で検索"
-        className="rounded-lg border border-ink-line bg-ink-2 px-3 py-2"
+        className="rounded-lg border border-hairline bg-ink-2 px-3 py-2"
       />
       <div className="grid grid-cols-5 gap-1">
         {(["ALL", ...POSITIONS] as const).map((pos) => (
@@ -65,10 +65,10 @@ export function PlayerList({
             type="button"
             onClick={() => setPosition(pos)}
             aria-pressed={position === pos}
-            className="flex flex-col items-center justify-center rounded-lg border border-ink-line bg-ink-2 py-1 text-sm leading-tight aria-pressed:border-volt aria-pressed:bg-volt aria-pressed:font-bold aria-pressed:text-ink"
+            className="flex flex-col items-center justify-center rounded-lg border border-hairline bg-ink-2 py-1 text-sm leading-tight transition-colors duration-150 aria-pressed:border-white/40 aria-pressed:bg-ink-3 aria-pressed:font-bold"
           >
             {pos === "ALL" ? "すべて" : pos}
-            {pos !== "ALL" && <span className="text-[10px] opacity-75">空き{openCount[pos]}</span>}
+            {pos !== "ALL" && <span className="text-2xs text-ink-sub">空き{openCount[pos]}</span>}
           </button>
         ))}
       </div>
@@ -76,7 +76,7 @@ export function PlayerList({
         value={clubId}
         onChange={(e) => setClubId(e.target.value)}
         aria-label="クラブで絞り込む"
-        className="rounded-lg border border-ink-line bg-ink-2 px-2 py-1.5 text-sm"
+        className="rounded-lg border border-hairline bg-ink-2 px-2 py-1.5 text-sm"
       >
         <option value="">すべてのクラブ</option>
         {players.clubs.map((c) => (
@@ -87,14 +87,14 @@ export function PlayerList({
       </select>
 
       <p className="text-xs text-ink-sub">指名できる選手 {rows.length}人</p>
-      <ul className="flex flex-col divide-y divide-ink-line overflow-hidden rounded-md bg-ink-2">
+      <ul className="flex flex-col divide-y divide-hairline overflow-hidden rounded-xl bg-ink-2 ring-1 ring-hairline ring-inset">
         {rows.map((p) => {
           const selected = selectedId === p.id;
           return (
             <li key={p.id}>
               <button
                 onClick={() => onSelect(p.id)}
-                className={`flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-ink-3 ${selected ? "bg-volt/15 ring-2 ring-volt ring-inset" : ""}`}
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-ink-3 ${selected ? "bg-ink-3 ring-2 ring-volt ring-inset" : ""}`}
               >
                 <ClubBadge club={players.club(p.clubId)} size={28} />
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -107,7 +107,7 @@ export function PlayerList({
                 <span className="flex w-9 shrink-0 flex-col items-center rounded bg-ink-3 py-0.5 text-xs font-bold text-white">
                   {p.position}
                   {p.positions.length > 1 && (
-                    <span className="text-[9px] font-normal text-ink-sub" title="経験ポジション（この枠にも置けます）">
+                    <span className="text-2xs font-normal text-ink-sub" title="経験ポジション（この枠にも置けます）">
                       {p.positions.slice(1).join("・")}
                     </span>
                   )}

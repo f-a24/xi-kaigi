@@ -37,7 +37,7 @@ export function FormationSelect({
           >
             <MiniPitch formation={id} />
             <span className="font-bold">{id}</span>
-            <span className="text-[10px] text-ink-sub">
+            <span className="text-2xs text-ink-sub">
               DF{FORMATIONS[id].DF}・MF{FORMATIONS[id].MF}・FW{FORMATIONS[id].FW}
             </span>
           </button>

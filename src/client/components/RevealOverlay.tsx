@@ -72,7 +72,7 @@ function RevealCards({ view, players }: { view: RoomView; players: Players | nul
           <li key={pick.participantId} className="flex flex-col gap-1">
             <span className="truncate text-center text-sm text-ink-mute">{name}</span>
             <div
-              className={`flex animate-flip-in flex-col items-center gap-1 rounded-md bg-ink-2 p-3 text-white shadow-lg ${elapsed >= verdictAt ? (conflict ? "ring-4 ring-rose-500" : "ring-4 ring-volt") : ""}`}
+              className={`flex animate-flip-in flex-col items-center gap-1 rounded-xl bg-ink-2 p-3 text-white ring-inset ${elapsed >= verdictAt ? (conflict ? "ring-2 ring-rose-500" : "ring-2 ring-volt") : "ring-1 ring-hairline"}`}
               style={{ animationDelay: `${i * FLIP_INTERVAL_MS}ms` }}
             >
               <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={36} />
@@ -83,7 +83,7 @@ function RevealCards({ view, players }: { view: RoomView; players: Players | nul
               <span
                 className={`animate-pop text-center text-sm font-bold ${conflict ? "text-rose-300" : "text-volt"}`}
               >
-                {conflict ? "競合！ 抽選へ" : "獲得！"}
+                {conflict ? "競合 → 抽選" : "獲得"}
               </span>
             )}
           </li>
@@ -118,6 +118,8 @@ function Lotteries({ view, players }: { view: RoomView; players: Players | null 
 
 /**
  * 候補者を順に光らせ、だんだん遅くして当選者で止める。
+ * 回っている間は枠線だけを動かし、面の明るさは変えない（1 秒に 3 回を超える明滅は発作を起こすおそれがあるため）。
+ * 黄緑の面で塗るのは、止まった当選者だけ。
  * 動きは抽選結果だけから決まるので、どの端末でも同じになる
  */
 export function rouletteIndex(lottery: Lottery, elapsed: number): number {
@@ -147,7 +149,7 @@ function Roulette({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-col items-center gap-1 rounded-md bg-ink-2 px-6 py-3 text-white shadow-lg">
+      <div className="flex flex-col items-center gap-1 rounded-xl bg-ink-2 px-6 py-3 text-white ring-1 ring-hairline ring-inset">
         <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={40} />
         <span className="font-bold">{player?.nameJa ?? "…"}</span>
         <span className="text-xs text-ink-sub">を獲得するのは…</span>
@@ -160,14 +162,20 @@ function Roulette({
           return (
             <li
               key={id}
-              className={`flex items-center justify-between rounded-md px-4 py-3 text-lg font-bold transition-colors duration-75 ${on ? "bg-amber-400 text-ink" : "bg-white/10 text-white"} ${isWinner ? "animate-pop ring-4 ring-amber-200" : ""} ${done && !isWinner ? "opacity-40" : ""}`}
+              className={`flex items-center justify-between rounded-lg px-4 py-3 text-lg font-bold transition-colors duration-75 ${isWinner ? "animate-pop bg-volt text-ink" : on ? "bg-ink-3 text-white ring-2 ring-volt ring-inset" : "bg-ink-2 text-white"} ${done && !isWinner ? "opacity-40" : ""}`}
             >
               <span className="truncate">{name}</span>
-              {done && <span className="shrink-0 text-sm">{isWinner ? "獲得！" : "再指名へ"}</span>}
+              {done && <span className="shrink-0 text-sm">{isWinner ? "獲得" : "再指名へ"}</span>}
             </li>
           );
         })}
       </ul>
+      {/* 読み上げ環境には、回っている途中ではなく、止まった結果だけを伝える */}
+      <p role="status" className="sr-only">
+        {done
+          ? `${player?.nameJa ?? "選手"}は${view.participants.find((p) => p.id === lottery.winnerId)?.name ?? "（退出）"}さんが獲得しました`
+          : ""}
+      </p>
     </div>
   );
 }

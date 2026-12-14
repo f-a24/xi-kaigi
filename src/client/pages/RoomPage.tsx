@@ -73,7 +73,7 @@ function ConnectedRoom({
   return (
     <>
       {status === "reconnecting" && (
-        <div className="sticky top-0 z-10 bg-amber-100 py-2 text-center text-sm text-amber-900">
+        <div className="sticky top-0 z-10 border-b border-hairline bg-ink-2 py-2 text-center text-sm text-ink-sub">
           接続が切れました。再接続しています…
         </div>
       )}
@@ -154,7 +154,7 @@ function ToastError({ error }: { error: { error: string; at: number } | null }) 
     <div
       ref={ref}
       popover="manual"
-      className="inset-x-4 top-auto bottom-4 mx-auto mb-0 w-auto max-w-md rounded-lg border-0 bg-ink-2 p-3 shadow-lg"
+      className="inset-x-4 top-auto bottom-4 mx-auto mb-0 w-auto max-w-md rounded-lg border border-rose-400/30 bg-ink-2 p-3"
     >
       {visible && <ErrorText error={visible.error} />}
     </div>

@@ -62,19 +62,19 @@ export function Pitch({
                   "aria-label": `${positions[slot]}の枠${player ? `（${player.nameJa}）` : "（空き）"}${target ? "：ここへ動かす" : ""}`,
                   "aria-pressed": selected,
                 })}
-                className={`flex max-w-16 min-w-0 flex-1 flex-col items-center rounded-lg py-0.5 ${selected ? "bg-amber-300/40 ring-2 ring-amber-300" : target ? "animate-pulse bg-white/20 ring-2 ring-white/80" : ""}`}
+                className={`flex max-w-16 min-w-0 flex-1 flex-col items-center rounded-lg py-0.5 ${selected ? "bg-volt/25 ring-2 ring-volt" : target ? "bg-white/10 outline-2 outline-white/70 outline-dashed" : ""}`}
               >
                 {playerId ? (
-                  <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={small ? 22 : 30} />
+                  <ClubBadge club={player ? players?.club(player.clubId) : undefined} size={small ? 24 : 32} />
                 ) : (
                   <span
-                    className={`flex items-center justify-center rounded-full border border-dashed border-white/70 font-bold text-white/80 ${small ? "size-[22px] text-[9px]" : "size-[30px] text-[10px]"}`}
+                    className={`flex items-center justify-center rounded-full border border-dashed border-white/70 font-num font-semibold text-white/80 ${small ? "size-6 text-2xs" : "size-8 text-xs"}`}
                   >
                     {positions[slot]}
                   </span>
                 )}
                 <span
-                  className={`mt-0.5 line-clamp-2 text-center leading-tight text-white drop-shadow ${small ? "text-[9px]" : "text-[11px]"}`}
+                  className={`mt-0.5 line-clamp-2 text-center leading-tight text-white drop-shadow ${small ? "text-3xs" : "text-2xs"}`}
                 >
                   {playerId ? (player?.nameJa ?? "…") : ""}
                 </span>

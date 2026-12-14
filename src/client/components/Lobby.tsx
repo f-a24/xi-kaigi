@@ -29,7 +29,7 @@ export function Lobby({ view, onStart }: { view: RoomView; onStart: () => void }
               />
               <span className="truncate">{p.name}</span>
               {p.id === view.meId && <span className="text-xs text-ink-sub">（あなた）</span>}
-              {p.isHost && <span className="rounded-sm bg-ink px-1.5 text-xs font-bold text-volt">ホスト</span>}
+              {p.isHost && <span className="rounded-sm bg-ink-3 px-1.5 text-xs text-ink-sub">ホスト</span>}
             </li>
           ))}
         </ul>
@@ -79,9 +79,13 @@ function ShareUrl() {
       <h2 className="text-sm font-bold">この URL を友達に送って参加してもらおう</h2>
       <div className="flex gap-2">
         <input readOnly value={url} className="min-w-0 flex-1 rounded-lg bg-ink-3 px-3 text-sm" onFocus={(e) => e.target.select()} />
-        <button onClick={copy} className="shrink-0 rounded-lg border border-ink-line px-3 py-2 text-sm font-bold">
+        <button onClick={copy} className="shrink-0 rounded-lg border border-hairline bg-ink-2 px-3 py-2 text-sm font-bold transition-colors duration-150 hover:bg-ink-3">
           {copied ? "コピーしました" : "コピー"}
         </button>
+        {/* 読み上げ環境に、コピーできたことを伝える */}
+        <span role="status" className="sr-only">
+          {copied ? "URL をコピーしました" : ""}
+        </span>
       </div>
     </section>
   );

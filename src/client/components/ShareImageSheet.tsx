@@ -44,7 +44,7 @@ export function ShareImageSheet({ team, players, onClose }: { team: Team; player
     <Dialog
       onClose={onClose}
       labelledBy={titleId}
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-md bg-ink-2 p-4 text-white shadow-xl backdrop:bg-ink/85"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-hairline bg-ink-2 p-4 text-white backdrop:bg-ink/85"
     >
       <div className="flex flex-col gap-3">
         <h2 id={titleId} className="font-bold">

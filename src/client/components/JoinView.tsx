@@ -45,7 +45,7 @@ export function JoinView({ roomId, onJoined }: { roomId: string; onJoined: (m: M
 
   return (
     <Page>
-      <Masthead title={`${summary.hostName} さんのルームに参加`} />
+      <Masthead eyebrow="イレブン会議" title={`${summary.hostName} さんのルームに参加`} />
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md bg-ink-2 p-4 text-sm">
         <dt className="text-ink-sub">参加者</dt>
         <dd>{summary.participantNames.join("、")}</dd>

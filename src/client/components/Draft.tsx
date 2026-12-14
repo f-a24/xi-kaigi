@@ -35,21 +35,21 @@ export function Draft({
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 px-4 pb-32">
       {/* 濃紺の帯：ラウンドを大きく出し、その下に全員の状況を並べる */}
-      <header className="-mx-4 border-b border-ink-line bg-ink text-white">
+      <header className="-mx-4 border-b border-hairline bg-ink text-white">
         <div className="flex items-end justify-between px-4 pt-4 pb-3">
           <h1>
-            <span className="block text-xs font-bold tracking-widest text-volt">ラウンド</span>
-            <span className="font-num text-5xl leading-none font-extrabold">
+            <span className="block text-xs text-ink-sub">ラウンド</span>
+            <span className="font-num text-5xl leading-none font-extrabold tabular-nums">
               {String(view.round).padStart(2, "0")}
             </span>
             <span className="font-num text-2xl font-semibold text-ink-sub"> / {ROUNDS}</span>
           </h1>
-          {isRepick && <span className="rounded-sm bg-volt px-2 py-0.5 text-sm font-black text-ink">再指名</span>}
+          {isRepick && <span className="rounded-md bg-volt px-2 py-0.5 text-sm font-bold text-ink">再指名</span>}
         </div>
         <ParticipantStatus view={view} players={players} host={host} />
       </header>
 
-      <div className="grid grid-cols-2 rounded-full bg-ink-line p-1 text-sm font-bold">
+      <div className="grid grid-cols-2 rounded-lg bg-ink-2 p-1 text-sm font-bold ring-1 ring-hairline ring-inset">
         {(
           [
             ["pick", "指名する"],
@@ -61,7 +61,7 @@ export function Draft({
             type="button"
             onClick={() => setTab(id)}
             aria-pressed={tab === id}
-            className="rounded-full py-1.5 text-ink-sub aria-pressed:bg-volt aria-pressed:text-ink"
+            className="rounded-md py-1.5 text-ink-sub transition-colors duration-150 hover:text-white aria-pressed:bg-ink-3 aria-pressed:text-white"
           >
             {label}
           </button>
@@ -91,7 +91,7 @@ function ParticipantStatus({ view, players, host }: { view: RoomView; players: P
       <HostActionSheet view={view} players={players} targetId={target} host={host} onClose={() => setTarget(null)} />
     )}
     {/* 区切り線だけで並べる。自分の欄だけ黄緑にする */}
-    <ul className="grid grid-cols-2 gap-px border-t border-ink-line bg-ink-line">
+    <ul className="grid grid-cols-2 gap-px border-t border-hairline bg-hairline">
       {view.participants.map((p) => {
         const picking = view.phase === "picking" && view.pickerIds.includes(p.id);
         const isMe = p.id === view.meId;
@@ -166,7 +166,7 @@ function PickPanel({
       />
       {mover && <p className="-mt-1 text-center text-xs text-ink-sub">{mover.hint}</p>}
       {view.settings.clubLimit !== null && !ctx.limitApplies && (
-        <p className="rounded-md bg-sky-500/15 p-2 text-xs text-sky-200">
+        <p className="rounded-lg bg-ink-2 p-3 text-xs text-ink-sub ring-1 ring-hairline ring-inset">
           空き枠に置ける選手の中に、チーム上限を満たす選手が残っていません。今回はチーム上限を無視して指名できます。
         </p>
       )}
@@ -179,7 +179,7 @@ function PickPanel({
       />
 
       {/* 画面下に固定する指名バー */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-ink-line bg-ink/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-hairline bg-ink/95 backdrop-blur">
         <div className="mx-auto flex max-w-md flex-col gap-2 px-4 py-3">
           {!myTurn ? (
             <p className="py-2 text-center text-sm text-ink-sub">
@@ -245,7 +245,7 @@ function FormationChanger({
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           disabled={locked}
-          className="ml-auto rounded-md px-2 py-1 text-sm text-white ring-1 ring-volt disabled:text-ink-mute disabled:ring-ink-line"
+          className="ml-auto rounded-md bg-ink-3 px-3 py-1 text-sm text-white ring-1 ring-hairline ring-inset transition-colors duration-150 hover:bg-ink-line disabled:bg-transparent disabled:text-ink-mute"
         >
           {open && !locked ? "閉じる" : "変更"}
         </button>
@@ -269,7 +269,7 @@ function FormationChanger({
                     setOpen(false);
                   }}
                   title={fits ? undefined : "獲得した選手が収まりません"}
-                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-[11px] font-bold disabled:opacity-35 ${id === current ? "border-volt" : "border-transparent bg-ink-3"}`}
+                  className={`flex flex-col items-center gap-0.5 rounded-lg border-2 p-1 text-2xs font-bold disabled:opacity-35 ${id === current ? "border-volt" : "border-transparent bg-ink-3"}`}
                 >
                   <MiniPitch formation={id} />
                   {id}

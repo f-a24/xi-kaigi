@@ -13,7 +13,7 @@ export function Page({ children }: { children: ReactNode }) {
  */
 export function Masthead({
   title,
-  eyebrow = "イレブン会議",
+  eyebrow = null,
   aside,
   children,
 }: {
@@ -23,14 +23,14 @@ export function Masthead({
   children?: ReactNode;
 }) {
   return (
-    <header className="-mx-4 -mt-8 border-b border-ink-line bg-ink px-4 pt-6 pb-5 text-white">
+    <header className="-mx-4 -mt-8 border-b border-hairline bg-ink px-4 pt-6 pb-5 text-white">
       {(eyebrow || aside) && (
         <div className="mb-1 flex items-baseline justify-between gap-2">
-          {eyebrow && <p className="text-sm font-bold text-volt">{eyebrow}</p>}
+          {eyebrow && <p className="text-sm text-ink-sub">{eyebrow}</p>}
           {aside && <div className="ml-auto text-sm text-ink-sub">{aside}</div>}
         </div>
       )}
-      <h1 className="text-2xl font-black tracking-wide">{title}</h1>
+      <h1 className="text-2xl font-bold text-balance">{title}</h1>
       {children && <div className="mt-2 text-sm text-ink-sub">{children}</div>}
     </header>
   );
@@ -39,7 +39,7 @@ export function Masthead({
 // 主なボタンは黄緑の地に濃紺の文字。押せないときは灰色にする
 const BUTTON_VARIANTS = {
   primary: "bg-volt text-ink hover:bg-volt/85 disabled:bg-ink-line disabled:text-ink-mute",
-  secondary: "bg-transparent text-white ring-1 ring-white/50 hover:bg-ink-3 disabled:text-ink-mute disabled:ring-ink-line",
+  secondary: "bg-ink-2 text-white ring-1 ring-hairline ring-inset hover:bg-ink-3 disabled:text-ink-mute",
 };
 
 export function Button({
@@ -49,7 +49,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof BUTTON_VARIANTS }) {
   return (
     <button
-      className={`rounded-full px-5 py-3 font-black transition disabled:cursor-not-allowed ${BUTTON_VARIANTS[variant]} ${className}`}
+      className={`rounded-lg px-5 py-3 font-bold transition-[background-color,color,transform] duration-150 ease-out-quint motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100 ${BUTTON_VARIANTS[variant]} ${className}`}
       {...props}
     />
   );
@@ -153,7 +153,7 @@ export function ConfirmDialog({
         <div className="text-sm text-ink-sub">{children}</div>
         <button
           onClick={onConfirm}
-          className="rounded-full bg-rose-600 px-5 py-3 font-black text-white hover:bg-rose-700"
+          className="rounded-lg bg-rose-600 px-5 py-3 font-bold text-white transition-colors duration-150 hover:bg-rose-700"
         >
           {confirmLabel}
         </button>
@@ -167,7 +167,7 @@ export function ConfirmDialog({
 
 /** 画面の下から出るシート型のダイアログの見た目 */
 export const SHEET_CLASS =
-  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-xl bg-ink-2 p-4 pb-6 text-white shadow-xl backdrop:bg-ink/60";
+  "mx-auto mt-auto mb-0 w-full max-w-md rounded-t-2xl border-t border-hairline bg-ink-2 p-4 pb-6 text-white backdrop:bg-ink/60";
 
 export function ErrorText({ error }: { error: string | null }) {
   if (!error) return null;
